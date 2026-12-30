@@ -1,40 +1,35 @@
 ---
 import { contacts, phoneHref, emailHref } from '../lib/data';
+import { logoSvg } from '../lib/logo';
+import sign from '../assets/scene/sign.webp';
 ---
 <footer class="footer">
-  <div class="container footer__grid">
-    <div class="footer__col">
-      <span style="font-weight:800;font-size:21px;color:#fff">НИЦ СМК</span>
-      <span style="font-size:14px">Научно-испытательный центр строительных материалов и конструкций</span>
+  <img class="ft__s" src={sign.src} alt="" width="710" height="800" loading="lazy" decoding="async" />
+  <div class="container ft">
+    <div class="ft__b">
+      <div role="img" aria-label="НИЦ СМК" set:html={logoSvg('#fff')} />
+      <p>Научно-испытательный центр строительных материалов и конструкций</p>
     </div>
-    <nav class="footer__col" aria-label="Услуги">
-      <span class="footer__h">УСЛУГИ</span>
-      <a href="/stroitelnyj-kontrol">Строительный контроль</a>
-      <a href="/kontrol-monolita">Контроль прочности монолита</a>
-      <a href="/laboratoriya">Испытательная лаборатория</a>
+    <nav class="ft__n" aria-label="Услуги и цены">
+      <a href="/stroitelnyj-kontrol">Стройконтроль</a>
+      <a href="/kontrol-monolita">Контроль монолита</a>
+      <a href="/laboratoriya">Лаборатория</a>
       <a href="/elektrolaboratoriya">Электролаборатория</a>
       <a href="/obsledovanie">Обследование зданий</a>
-      <a href="/kalkulyator">Калькулятор по объекту</a>
-      <a href="/ceny">Цены и пакеты</a>
+      <a href="/kalkulyator">Калькулятор</a>
+      <a href="/ceny">Пакеты на монолит</a>
       <a href="/ceny/rascenki">Единичные расценки</a>
     </nav>
-    <div class="footer__col">
-      <span class="footer__h">КОНТАКТЫ</span>
-      <a href={phoneHref} data-goal="phone_click">{contacts.phone}</a>
+    <address class="ft__c">
+      <a class="ft__t" href={phoneHref} data-goal="phone_click">{contacts.phone}</a>
       <a href={emailHref} data-goal="email_click">{contacts.email}</a>
-      <span>Лаборатория: {contacts.labAddress}</span>
+      <span>{contacts.labAddress.replace(/(ул\.|д\.|стр\.) /g, '$1\u00a0')}</span>
       <span>{contacts.hours}</span>
       <a href="/kontakty">Контакты и реквизиты</a>
-    </div>
-    <div class="footer__col">
-      <span class="footer__h">РЕКВИЗИТЫ</span>
-      <span>ООО «НИЦ СМК»</span>
-      <span>ИНН 9715387698 / КПП 771501001</span>
-      <span>ОГРН 1207700275903</span>
-    </div>
+    </address>
   </div>
-  <div class="container footer__bottom">
-    <span>© 2020–2026 ООО «НИЦ СМК» · ИНН 9715387698 · ОГРН 1207700275903</span>
-    <a href="/personalnye-dannye#politika">Политика конфиденциальности и персональные данные</a>
+  <div class="container ft__l">
+    <span>© 2020–2026 ООО «НИЦ СМК», ИНН 9715387698, ОГРН 1207700275903</span>
+    <a href="/personalnye-dannye#politika">Политика персональных данных</a>
   </div>
 </footer>

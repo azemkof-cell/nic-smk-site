@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
+import ControlObjects from '../components/ControlObjects.astro';
+import Pillars from '../components/Pillars.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Docs from '../components/Docs.astro';
 import CallbackSection from '../components/CallbackSection.astro';
-import { indices } from '../lib/data';
+import { indices, packages } from '../lib/data';
 import { pp468, idocPercent } from '../lib/calc';
 import { fmt } from '../lib/format';
-import siteImg from '../assets/img/site-stroykontrol.jpg';
-import teamImg from '../assets/img/site-team.jpg';
+import roadImg from '../assets/img/site-road.jpg';
+import labImg from '../assets/img/lab-964eb733.jpg';
+import hammerImg from '../assets/scene/hammer.webp';
+import meetImg from '../assets/img/site-meeting.jpg';
 
 const crumbs = [{ name: 'Строительный контроль', href: '/stroitelnyj-kontrol' }];
 const example = pp468(250, 'econ');
@@ -21,39 +24,25 @@ const schema = [{
 }];
 ---
 <Base title="Строительный контроль в Москве | НИЦ СМК" description="Строительный контроль со стороны заказчика: приёмка скрытых работ, предписания, исполнительная документация. Расчёт стоимости по ПП РФ № 468 онлайн." crumbs={crumbs} schema={schema}>
-  <section class="container" style="padding-top:40px;padding-bottom:72px">
-    <Crumbs items={crumbs} />
-    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:end">
-      <div style="display:flex;flex-direction:column;gap:22px">
-        <span class="eyebrow">Услуга</span>
-        <h1 class="h1 h1--md">Строительный контроль</h1>
-        <p class="lead">Строительный контроль со стороны заказчика: проверяем, что работы на объекте выполняются по проекту, нормативам и договору. Принимаем скрытые работы, фиксируем замечания и контролируем их устранение, ведём исполнительную документацию до сдачи объекта.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="/kalkulyator?type=sk" class="btn btn--accent btn--lg">Рассчитать стоимость</a>
-          <a href="#zayavka" class="btn btn--dark btn--lg">Обсудить объект</a>
-        </div>
-      </div>
-      <div class="on-ink" style="border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
-        <h2 style="margin:0;font-size:20px;font-weight:800">Что вы получаете</h2>
-        <ul class="check-list" style="color:#D6D9DD">
-          {['Акты освидетельствования скрытых работ', 'Предписания и ведомость замечаний с контролем устранения', 'Протоколы испытаний материалов', 'Отчёт по строительному контролю и исполнительная документация'].map((t) => <li><Icon name="check" size={18} stroke="#F5C02B" width={2.6} />{t}</li>)}
-        </ul>
-        <div style="border-top:1px solid var(--ink-line);padding-top:16px;color:var(--on-ink);font-size:15px">Стоимость зависит от объекта и графика работ. Рассчитаем за 30 минут.</div>
-      </div>
-    </div>
-  </section>
+  <ControlObjects crumbs={crumbs} />
+  <Pillars />
 
-  <section class="container" style="padding-bottom:72px" aria-label="Фото с объектов">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px">
-      <figure class="photo photo--43"><Photo src={siteImg} alt="Инженер строительного контроля проверяет армирование на монолитном каркасе" eager sizes="(max-width: 820px) 100vw, 620px" /><figcaption>Контроль на площадке</figcaption></figure>
-      <figure class="photo photo--43"><Photo src={teamImg} alt="Специалисты НИЦ СМК на объекте вместе с заказчиком" sizes="(max-width: 820px) 100vw, 620px" /><figcaption>Работаем в связке с заказчиком</figcaption></figure>
-    </div>
+  <section class="on-ink"><div class="container" style="padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px 64px">
+    <h2 class="h2 h2--sm">Что вы получаете</h2>
+    <ul class="check-list" style="font-size:19px">
+      {['Акты освидетельствования скрытых работ', 'Предписания и ведомость замечаний с контролем устранения', 'Протоколы испытаний материалов', 'Отчёт по строительному контролю и исполнительная документация', 'Закреплённый за объектом инженер из реестра НОСТРОЙ или НОПРИЗ'].map((t) => <li><Icon name="check" size={20} stroke="#F2BC34" width={3} />{t}</li>)}
+    </ul>
+  </div></section>
+
+  <section class="duo" aria-label="Как мы работаем на объектах">
+    <figure><Photo src={roadImg} alt="Инженеры НИЦ СМК измеряют керн асфальтобетона при приёмке дороги" sizes="(max-width: 899px) 100vw, 46vw" widths={[640, 960, 1280, 1632]} /></figure>
+    <figure><Photo src={meetImg} alt="Заказчик, подрядчик и инженеры НИЦ СМК обсуждают чертёж на объекте" sizes="(max-width: 899px) 100vw, 54vw" widths={[640, 960, 1280, 1632]} /></figure>
   </section>
 
   <section class="section section--white" aria-labelledby="inc-h">
     <div class="container">
       <h2 class="h2 h2--sm" id="inc-h" style="margin-bottom:40px">Что входит в строительный контроль</h2>
-      <div class="grid grid--280">
+      <div class="grid g3">
         {[
           ['Входной контроль документации', 'Проверка рабочей документации и проектов производства работ.'],
           ['Входной контроль материалов', 'Проверка документов о качестве и, при необходимости, испытания в нашей лаборатории.'],
@@ -90,49 +79,25 @@ const schema = [{
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:88px" aria-label="Дополнительные услуги">
-    <div class="grid grid--340">
-      <div class="card" style="border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
-        <h2 class="card-title card-title--lg">Своя аккредитованная лаборатория</h2>
-        <p style="margin:0;color:var(--text-2)">Испытания бетона, грунтов, нерудных материалов, асфальтобетона и сварных соединений выполняем сами, без сторонних подрядчиков и лишних сроков.</p>
-        <a href="/laboratoriya#scope" style="align-self:flex-start;margin-top:4px;font-weight:800">Область аккредитации</a>
-      </div>
-      <div class="card" style="border:2px solid var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
-        <div class="eyebrow">Дополнительная услуга</div>
-        <h2 class="card-title card-title--lg">Подготовка исполнительной документации</h2>
-        <p style="margin:0;color:var(--text-2)">Ведём и комплектуем ИД за подрядчика по <span class="nowrap">приказу Минстроя № 344/пр</span>: акты освидетельствования скрытых работ и ответственных конструкций, исполнительные схемы, общий и специальные журналы, реестр документации. Сдаём комплект для получения ЗОС.</p>
-        <div style="margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline">
-          <span style="font-family:var(--f-display);font-size:26px;font-weight:600">от {idocPercent(1e9).toLocaleString('ru-RU')} %</span><span style="color:var(--muted)">от стоимости строительства: до 100 млн ₽ 1,4 %, до 500 млн ₽ 1,05 %, свыше 0,7 %</span>
-        </div>
-        <a href="/kalkulyator?type=sk&idoc=1" style="align-self:flex-start;font-weight:800">Рассчитать в калькуляторе</a>
-      </div>
-      <a href="/kontrol-monolita" class="card service-card" style="background:var(--accent);border-color:var(--accent);border-radius:24px;padding:32px;gap:12px">
-        <div class="eyebrow" style="color:var(--ink)">Отдельная услуга</div>
-        <h2 class="card-title card-title--lg">Нужен только контроль бетона?</h2>
-        <p style="color:var(--ink)">Сплошной контроль прочности монолитных конструкций: пакеты от 75&nbsp;000&nbsp;₽ в месяц.</p>
-        <span class="link-arrow">Подробнее <Icon name="arrow" size={18} width={2.2} /></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="section section--white" aria-labelledby="team-h">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Команда</div><h2 class="h2 h2--sm" id="team-h">Инженеры с допуском и собственная лаборатория</h2></div>
-      <div class="grid grid--240">
-        {[
-          ['Специалисты в НРС', 'Инженеры включены в Национальные реестры специалистов НОСТРОЙ и НОПРИЗ.'],
-          ['Ответственный инженер', 'За объектом закреплён инженер, численность определяем по нормативу ПП № 468.'],
-          ['Своя лаборатория', 'Испытываем материалы в собственной аккредитованной лаборатории, без субподряда.'],
-          ['Документы в срок', 'Выдаём предписания, акты и отчёты в оговорённые сроки и держим замечания на контроле до устранения.'],
-        ].map(([t, d]) => <div class="card card--soft" style="padding:24px"><h3 class="card-title">{t}</h3><p style="margin:8px 0 0;color:var(--muted)">{d}</p></div>)}
-      </div>
-    </div>
-  </section>
+  <section class="container trio" aria-label="Дополнительные услуги"><div class="trio__g">
+    <a href="/laboratoriya#scope">
+      <figure><Photo src={labImg} alt="" sizes="(max-width: 899px) 100vw, 33vw" widths={[480, 800]} /></figure>
+      <div><h2>Своя лаборатория</h2><p>Бетон, грунты, асфальтобетон, нерудные материалы и сварные швы испытываем сами. Лаборатория аккредитована.</p><span class="link-arrow">Область аккредитации</span></div>
+    </a>
+    <a href="/kalkulyator?type=sk&idoc=1" class="on">
+      <figure class="trio__d" aria-hidden="true"><i>Акты скрытых работ</i><i>Исполнительные схемы</i><i>Журналы работ</i><i>Реестр документации</i></figure>
+      <div><h2>Исполнительная документация</h2><p>Ведём и комплектуем ИД за подрядчика по <span class="nowrap">приказу Минстроя № 344/пр</span> и сдаём комплект для получения ЗОС.</p><p class="trio__p"><b>от {idocPercent(1e9).toLocaleString('ru-RU')} %</b> от стоимости строительства</p><span class="link-arrow">Рассчитать</span></div>
+    </a>
+    <a href="/kontrol-monolita">
+      <figure><img src={hammerImg.src} alt="" width="878" height="876" loading="lazy" /></figure>
+      <div><h2>Нужен только бетон?</h2><p>Сплошной контроль прочности монолитных конструкций. Фиксированная цена за объект.</p><p class="trio__p"><b>от {fmt(packages.packages[0].price)}&nbsp;₽</b> в месяц</p><span class="link-arrow">Выбрать пакет</span></div>
+    </a>
+  </div></section>
 
   <section class="container section" aria-labelledby="sro-h">
     <div class="section-head"><div class="eyebrow">Документы</div><h2 class="h2 h2--sm" id="sro-h">Допуски СРО и аккредитация</h2></div>
     <Docs only={['sro-st', 'sro-pr', 'sro-iz', 'akkr', 'nrs']} />
   </section>
 
-  <CallbackSection title="Рассчитаем стоимость строительного контроля" text="Расскажите об объекте. Перезвоним в течение 30 минут, консультация бесплатно." direction="Строительный контроль" />
+  <CallbackSection cut="specialist" title="Рассчитаем стоимость строительного контроля" text="Расскажите об объекте. Перезвоним в течение 30 минут, консультация бесплатно." direction="Строительный контроль" />
 </Base>

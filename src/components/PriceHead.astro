@@ -1,0 +1,22 @@
+---
+/** Общая шапка трёх страниц с ценами: заголовок на жёлтом, вкладки снизу */
+import type { Crumb } from '../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+interface Props { crumbs: Crumb[]; title: string }
+const { crumbs, title } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const tabs = [
+  ['/kalkulyator', 'Калькулятор', 'по параметрам объекта'],
+  ['/ceny', 'Пакеты', 'контроль монолита за месяц'],
+  ['/ceny/rascenki', 'Расценки', 'отдельные испытания'],
+];
+---
+<section class="ph">
+  <div class="container">
+    <Crumbs items={crumbs} />
+    <div class="ph__t"><h1 class="h1">{title}</h1><div class="lead"><slot /></div></div>
+    <nav class="ph__n" aria-label="Способ расчёта цены">
+      {tabs.map(([href, l, s]) => <a href={href} aria-current={path === href ? 'page' : undefined}><b>{l}</b><span>{s}</span></a>)}
+    </nav>
+  </div>
+</section>

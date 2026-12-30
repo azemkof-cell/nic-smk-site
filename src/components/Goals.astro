@@ -1,0 +1,17 @@
+---
+/** Вход по задаче клиента: шесть ситуаций, каждая ведёт сразу на нужную страницу */
+import { fmt } from '../lib/format';
+import { packages } from '../lib/data';
+const G: [string, string, string][] = [
+  ['Строим или ремонтируем, нужен контроль подрядчика', 'Строительный контроль', '/stroitelnyj-kontrol'],
+  ['Залили бетон, надо подтвердить прочность', `Контроль монолита, от ${fmt(packages.packages[0].price)} ₽ в месяц`, '/kontrol-monolita'],
+  ['Нужны протоколы на материалы', 'Испытательная лаборатория', '/laboratoriya'],
+  ['Сдаём электрику, нужен отчёт', 'Электролаборатория до 1000 В', '/elektrolaboratoriya'],
+  ['Появились трещины или покупаем здание', 'Обследование зданий', '/obsledovanie'],
+  ['Хочу узнать цену', 'Калькулятор, КП за минуту', '/kalkulyator'],
+];
+---
+<section class="gl" aria-labelledby="gl-h">
+  <h2 class="h2" id="gl-h">Какая у&nbsp;вас задача?</h2>
+  <ul>{G.map(([t, d, h]) => <li><a href={h}><b>{t}</b><span>{d}</span></a></li>)}</ul>
+</section>

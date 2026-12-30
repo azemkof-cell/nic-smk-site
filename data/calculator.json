@@ -30,9 +30,9 @@
     },
     "geodesy": {
       "tiers": [
-        { "upToM2": 5000, "pricePerM2": 8 },
-        { "upToM2": 20000, "pricePerM2": 5.5 },
-        { "upToM2": null, "pricePerM2": 4 }
+        { "upToM2": 5000, "pricePerM2": 15 },
+        { "upToM2": 20000, "pricePerM2": 10 },
+        { "upToM2": null, "pricePerM2": 7 }
       ],
       "minPrice": 25000
     },
@@ -122,9 +122,9 @@
     "scale": [
       { "m2": 100, "price": 23400 },
       { "m2": 1000, "price": 194700 },
-      { "m2": 10000, "price": 661900 }
+      { "m2": 10000, "price": 900000 }
     ],
-    "abovePerM2": 51.9,
+    "abovePerM2": 70,
     "minPrice": 50000,
     "roundTo": 100
   }

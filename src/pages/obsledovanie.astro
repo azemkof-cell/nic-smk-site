@@ -1,14 +1,11 @@
 ---
+import CrackDemo from '../components/CrackDemo.astro';
 import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
-import Icon from '../components/Icon.astro';
+import Hero from '../components/Hero.astro';
 import Photo from '../components/Photo.astro';
-import InlineSvg from '../components/InlineSvg.astro';
+import survey from '../assets/img/survey.jpg';
+import Icon from '../components/Icon.astro';
 import CallbackSection from '../components/CallbackSection.astro';
-import mainImg from '../assets/img/site-obsledovanie.jpg';
-import usSvg from '../assets/img/obs-ultrasound.svg?raw';
-import crackSvg from '../assets/img/obs-crack.svg?raw';
-import coreSvg from '../assets/img/obs-core.svg?raw';
 import { surveyScale } from '../lib/calc';
 import { rateById } from '../lib/data';
 import { fmt } from '../lib/format';
@@ -25,37 +22,24 @@ const kinds = [
 const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Обследование зданий и сооружений', provider: { '@id': 'https://nic-smk.ru/#org' }, areaServed: 'Москва и Московская область' }];
 ---
 <Base title="Обследование зданий и сооружений | НИЦ СМК" description="Техническое обследование зданий, сооружений, квартир и нежилых помещений по ГОСТ 31937-2024. Дефекты, испытания, технический отчёт. Цена онлайн." crumbs={crumbs} schema={schema}>
-  <section class="container" style="padding-top:40px;padding-bottom:72px">
-    <Crumbs items={crumbs} />
-    <div class="split" style="margin-top:32px">
-      <div style="display:flex;flex-direction:column;gap:22px">
-        <span class="eyebrow">Направление</span>
-        <h1 class="h1 h1--md">Обследование зданий и сооружений</h1>
-        <p class="lead" style="max-width:600px">Техническое обследование зданий, сооружений и нежилых помещений: выявляем дефекты, оцениваем состояние конструкций и готовим официальный технический отчёт.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="/kalkulyator?type=survey" class="btn btn--accent btn--lg">Рассчитать стоимость</a>
-          <a href="#zayavka" class="btn btn--outline btn--lg">Заказать обследование</a>
-        </div>
-      </div>
-      <div class="obs-col">
-        <figure class="photo" style="grid-column:span 3;aspect-ratio:16/10">
-          <Photo src={mainImg} alt="Инженер фиксирует трещину в бетонной стене" eager sizes="(max-width: 980px) 100vw, 600px" />
-          <figcaption>Визуальный осмотр и фиксация дефектов</figcaption>
-        </figure>
-        <figure class="photo svg-fig obs-sq"><InlineSvg raw={usSvg} label="Ультразвуковой прибор измеряет прочность бетона" /><figcaption class="obs-cap">Прочность бетона</figcaption></figure>
-        <figure class="photo svg-fig obs-sq"><InlineSvg raw={crackSvg} label="Измерение ширины раскрытия трещины" /><figcaption class="obs-cap">Трещины</figcaption></figure>
-        <figure class="photo svg-fig obs-sq"><InlineSvg raw={coreSvg} label="Керн бетона, отобранный из конструкции" /><figcaption class="obs-cap obs-cap--top">Отбор кернов</figcaption></figure>
-      </div>
+  <Hero jump={[['Цены', '#k-h'], ['Что входит', '#in-h'], ['Когда нужно', '#wh-h']]} full dark crumbs={crumbs} bg="#05080F" title="Обследование зданий и&nbsp;сооружений" lead="Техническое обследование зданий, сооружений и нежилых помещений: выявляем дефекты, оцениваем состояние конструкций и готовим официальный технический отчёт.">
+    <a href="/kalkulyator?type=survey" class="btn btn--accent btn--lg">Рассчитать стоимость</a>
+    <a href="#zayavka" class="btn btn--outline btn--lg">Обсудить объект</a>
+    <div slot="visual" class="scn">
+      <Photo src={survey} alt="Инженер с лазерным сканером обследует вечером кирпичный дом с трещиной на фасаде" sizes="100vw" widths={[960, survey.width]} eager />
+      <div class="scn__w" aria-hidden="true"><div><img src="/video/scan.webp" alt="" width="1600" height="895" decoding="async" /></div></div>
+      <img class="scn__k" src="/video/scan-crack.webp" alt="" width="1920" height="1074" decoding="async" aria-hidden="true" />
+      <span class="scn__t" aria-hidden="true">Трещина</span>
     </div>
-  </section>
+  </Hero>
 
   <section class="section section--white" aria-labelledby="k-h">
     <div class="container">
       <div class="section-head section-head--row">
         <h2 class="h2 h2--sm" id="k-h">Виды обследований</h2>
-        <span class="vat-badge" style="font-size:16px">Цены без НДС</span>
+        <p style="margin:0;color:var(--muted)">Цены без НДС</p>
       </div>
-      <div class="grid grid--280">
+      <div class="grid g3">
         {kinds.map((k) => (
           <div class="card card--soft" style="display:flex;flex-direction:column;gap:8px">
             <h3 class="card-title">{k.t}</h3>
@@ -67,6 +51,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: '�
       <a href="/kalkulyator?type=survey" class="btn btn--dark" style="margin-top:24px">Посчитать по площади <Icon name="arrow" size={18} width={2.2} /></a>
     </div>
   </section>
+
+  <CrackDemo />
 
   <section class="container section" aria-labelledby="in-h">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px">
@@ -101,5 +87,5 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: '�
     </div>
   </section>
 
-  <CallbackSection title="Оценим объём обследования бесплатно" text="Опишите объект, и мы перезвоним за 30 минут. Или укажите площадь и вид обследования в калькуляторе: КП сформируется сразу." direction="Обследование здания" />
+  <CallbackSection cut="survey" title="Оценим объём обследования бесплатно" text="Опишите объект, и мы перезвоним за 30 минут. Или укажите площадь и вид обследования в калькуляторе: КП сформируется сразу." direction="Обследование здания" />
 </Base>

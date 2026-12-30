@@ -1,0 +1,20 @@
+---
+/** Обследование: пластинчатый маяк со шкалой. 3D-сцена, полгода наблюдения в одном ролике (public/video/crack*) */
+---
+<section class="press crk" data-crack data-still="/video/crack-s%.webp" aria-labelledby="cr-h">
+  <div class="press__v"><img src="/video/crack-0.webp" alt="Пластинчатый маяк с миллиметровой сеткой и красным перекрестием, закреплённый поперёк трещины в бетонной стене" width="1600" height="900" loading="lazy" decoding="async" /><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="/video/crack.mp4" data-phone="/video/crack-m.mp4" type="video/mp4" /></video><img class="crk__s" alt="" width="1600" height="900" aria-hidden="true" /><img class="crk__e" src="/video/crack-1.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /></div>
+  <div class="press__c">
+    <h2 class="h2 h2--sm" id="cr-h">Трещина старая или растёт?</h2>
+    <p>От ответа зависит, хватит ли ремонта или здание нужно усиливать. Ставим поперёк трещины маяк со шкалой: одна пластина держится за левый край, вторая за правый. Стена движется, и перекрестие уходит с нуля.</p>
+    <div class="press__r crk__r"><div><b data-w>0,0 мм</b>раскрытие</div><div><b data-h>0,0 мм</b>сдвиг вниз</div><div><b data-m>Старт</b>наблюдение</div></div>
+    <input type="range" min="0" max="6" step="0.02" value="0" aria-label="Месяцы наблюдения" />
+    <button type="button" class="btn btn--accent btn--lg" data-go style="align-self:flex-start;min-width:270px">Прошло полгода</button>
+    <p data-state aria-live="polite" style="font-weight:600">Маяк установлен, перекрестие на нуле.</p>
+    <p class="press__f">Условный пример. Показания совпадают со шкалой маяка.</p>
+  </div>
+</section>
+<script>
+  import { initCrack } from '../scripts/crack.ts';
+  const el = document.querySelector<HTMLElement>('[data-crack]');
+  if (el) initCrack(el);
+</script>

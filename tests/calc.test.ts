@@ -66,10 +66,10 @@ describe('Грунт', () => {
     expect(r.lines[0].qty).toBe(9);
     expect(r.lines[1].qty).toBe(1);
   });
-  it('ПДУ, 1 500 м² × 2 слоя → 6 участков × 3 990 ₽', () => {
+  it('ПДУ, 1 500 м² × 2 слоя → 6 участков × 4 500 ₽', () => {
     const r = compute('soil', { area: '1500', layers: '2', method: 'pdu' });
     expect(r.lines[0].qty).toBe(6);
-    expect(r.lines[0].price).toBe(3990);
+    expect(r.lines[0].price).toBe(4500);
     expect(r.lines[0].name).toContain('Коэффициент уплотнения и модуль упругости основания');
   });
 });
@@ -104,17 +104,17 @@ describe('Обследование', () => {
     expect(surveyScale(300)).toBe(61500);
     expect(surveyScale(1000)).toBe(194700);
   });
-  it('свыше 10 000 м² — +51,9 ₽/м²', () => expect(surveyScale(12000)).toBe(661900 + 2000 * 51.9));
+  it('свыше 10 000 м² — +70 ₽/м²', () => expect(surveyScale(12000)).toBe(900000 + 2000 * 70));
   it('минимум 50 000 ₽', () => expect(surveyScale(150)).toBe(50000));
 });
 
 describe('Лестницы', () => {
-  it('вертикальная: max(475 × м, 5 700)', () => {
-    expect(compute('ladder', { vc: '2', vh: '10' }).lines[0].price).toBe(5700);
-    expect(compute('ladder', { vc: '1', vh: '20' }).lines[0].price).toBe(9500);
+  it('вертикальная: max(600 × м, 5 700)', () => {
+    expect(compute('ladder', { vc: '2', vh: '8' }).lines[0].price).toBe(5700);
+    expect(compute('ladder', { vc: '1', vh: '20' }).lines[0].price).toBe(12000);
   });
-  it('кровля: не менее 27 350 ₽ до 200 п. м', () => {
-    expect(compute('ladder', { roof: '100' }).lines[0].price).toBe(27350);
+  it('кровля: не менее 20 000 ₽ до 200 п. м', () => {
+    expect(compute('ladder', { roof: '100' }).lines[0].price).toBe(20000);
     expect(compute('ladder', { roof: '300' }).lines[0].price).toBe(30000);
   });
 });

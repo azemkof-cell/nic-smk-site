@@ -61,6 +61,11 @@ export default function Rates({ phone }: { phone: string }) {
   const hasFrom = lines.some((l) => l.from);
   const totalText = (hasFrom ? 'от ' : '') + fmt(total) + ' ₽';
 
+  // при поиске и выборе раздела всё найденное раскрыто, иначе открыт первый раздел
+  const [open, setOpen] = useState<Record<string, boolean>>({ [rateSections[0].id]: true });
+  const forced = !!q.trim() || sec !== 'all';
+  const isOpen = (id: string) => forced || !!open[id];
+
   const toggle = (id: number) => {
     const c = { ...cart };
     if (String(id) in c) delete c[String(id)];
@@ -150,10 +155,14 @@ export default function Rates({ phone }: { phone: string }) {
         )}
         {view.map((s) => (
           <section key={s.id} class="rt__sec" aria-labelledby={'sec-' + s.id}>
-            <div class="rt__sec-h">
-              <span style="font-family:var(--f-display);font-size:14px;color:var(--accent)">{s.id}</span>
-              <h2 id={'sec-' + s.id}>{s.title}</h2>
-            </div>
+            <h2 class="rt__h" id={'sec-' + s.id}>
+              <button type="button" aria-expanded={isOpen(s.id)} aria-controls={'rows-' + s.id} disabled={forced} onClick={() => setOpen({ ...open, [s.id]: !isOpen(s.id) })}>
+                <span>{s.title}</span>
+                <small>{s.subs.reduce((n, g) => n + g.rows.length, 0)}</small>
+                {!forced && <i aria-hidden="true" />}
+              </button>
+            </h2>
+            <div id={'rows-' + s.id} hidden={!isOpen(s.id)}>
             {s.subs.map((g) => (
               <div key={g.title}>
                 {g.title && <h3 class="rt__sub">{g.title}</h3>}
@@ -190,6 +199,7 @@ export default function Rates({ phone }: { phone: string }) {
                 })}
               </div>
             ))}
+            </div>
           </section>
         ))}
         <div class="card" style="border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text-2)">

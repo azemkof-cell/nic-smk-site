@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { logoSvg } from '../lib/logo';
 import { NAV, isActive } from '../lib/nav';
 import { contacts, phoneHref, emailHref, social } from '../lib/data';
 const path = Astro.url.pathname;
@@ -19,8 +20,7 @@ const path = Astro.url.pathname;
 <header class="header" id="top">
   <div class="container header__in">
     <a href="/" class="logo" aria-label="НИЦ СМК, на главную">
-      <span class="logo__mark"><Icon name="home" stroke="#14171A" /></span>
-      <span class="logo__text">НИЦ СМК</span>
+      <Fragment set:html={logoSvg('#fff', 'class="logo__svg"')} />
     </a>
     <nav class="nav" aria-label="Основное меню">
       {NAV.map((n) => <a href={n.href} aria-current={isActive(path, n.href) ? 'page' : undefined}>{n.label}</a>)}
@@ -37,6 +37,8 @@ const path = Astro.url.pathname;
   </div>
 </header>
 <script>
+  import '../scripts/docs.ts';
+  import '../scripts/idle.ts';
   const btn = document.querySelector<HTMLButtonElement>('[data-burger]');
   const panel = document.getElementById('mnav');
   if (btn && panel) {

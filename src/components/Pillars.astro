@@ -1,0 +1,25 @@
+---
+/** Объёмы, качество, документы */
+import InlineRaw from './InlineRaw.astro';
+import cubes from '../assets/scene/cubes.svg?raw';
+import wall from '../assets/scene/wall.svg?raw';
+const lines = [[20, 200], [46, 200], [72, 160], [98, 200], [124, 190], [150, 200], [176, 120], [202, 180]];
+const docs = ['Исполнительная схема', 'Общий журнал работ', 'Протокол испытаний', 'Реестр документации', 'Акт освидетельствования скрытых работ'];
+const pos = [[-13, 3, -11], [13, 2, 9], [-7, 1, -6], [7, 0, 5], [0, 2, -1]];
+---
+<section aria-labelledby="pil-h">
+  <h2 class="sr-only" id="pil-h">Контролируем объёмы, качество и документы</h2>
+  <div class="pil">
+    <article data-play><h3>Объёмы</h3><p>Замеряем, что сделано на самом деле, и сверяем с актами подрядчика. Вы платите за работу, а не за цифру в бумаге.</p><p style="font-size:14px;color:var(--muted)">Условный пример: в акте 120 м³, по замеру 108 м³.</p><div class="g"><InlineRaw raw={cubes} /></div><button type="button" class="again">Показать ещё раз</button></article>
+    <article data-play><h3>Качество</h3><p>Проверяем материалы на входе и работы на каждом этапе. Нашли отклонение: выдаём предписание и ведём его до устранения.</p><div class="g"><InlineRaw raw={wall} /></div><button type="button" class="again" style="color:#fff">Показать ещё раз</button></article>
+    <article data-play><h3>Документы</h3><p>Проверяем исполнительную документацию подрядчика или ведём её сами. К сдаче у вас полный комплект.</p><div class="g" aria-hidden="true"><div class="shs">{docs.map((t, i) => <div style={`--t:translate(${pos[i][0]}%,${pos[i][1]}%) rotate(${pos[i][2]}deg);--d:${(0.1 + i * 0.45).toFixed(2)}s`}>{t}<svg viewBox="0 0 210 240" preserveAspectRatio="xMidYMin meet">{lines.map(([y, w]) => <path d={`M0 ${y}H${w}`} stroke="#A9ACAE" stroke-width="5" />)}</svg></div>)}<b>Комплект<br />собран</b></div></div><button type="button" class="again">Показать ещё раз</button></article>
+  </div>
+</section>
+<script>
+  const play = (el: Element) => { el.classList.remove('on'); void (el as HTMLElement).offsetWidth; el.classList.add('on'); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll('[data-play]').forEach((el) => {
+    io.observe(el);
+    el.querySelector('.again')?.addEventListener('click', () => play(el));
+  });
+</script>

@@ -1,0 +1,33 @@
+---
+/** Главная: путь объекта от чертежа до комплекта документов, идёт вместе с прокруткой */
+import img from '../assets/scene/bridge.webp'; import draw from '../assets/scene/bridgeD.webp';
+const steps = [
+  ['Заявка', 'Смотрим проект, уточняем задачу и определяем объём работ.'],
+  ['Договор', 'Направляем КП, согласуем сроки, заключаем договор.'],
+  ['Работы', 'Выезжаем на объект, отбираем пробы, испытываем и контролируем.'],
+  ['Документы', 'Передаём протоколы, отчёты и исполнительную документацию.'],
+];
+const pins = [[22, 26], [50, 45], [78, 60], [31, 71]];
+const sheets = ['Протоколы испытаний', 'Отчёт по стройконтролю', 'Исполнительная документация'];
+---
+<section class="jr" data-journey aria-labelledby="how-h">
+  <div class="jr__s">
+    <div class="jr__t">
+      <h2 class="h2" id="how-h">От чертежа до комплекта документов</h2>
+      <ol>{steps.map(([t, d]) => <li><button type="button" data-step><b>{t}</b></button><p>{d}</p></li>)}</ol>
+    </div>
+    <div class="jr__v" aria-hidden="true">
+      <img class="jr__d" src={draw.src} alt="" width="1088" height="924" loading="lazy" />
+      <img class="jr__b" src={img.src} alt="" width="1088" height="924" loading="lazy" />
+      <i class="jr__l"></i>
+      <div class="jr__k"><b>Договор</b><span>Состав работ</span><span>Сроки</span><span>Цена</span><svg viewBox="0 0 200 50"><path pathLength="1" d="M8 34c14-26 26-30 26-18S20 44 30 40s20-26 28-22-6 20 4 18 14-18 24-16-2 16 8 14 16-12 28-10 20 6 40-4" /></svg></div>
+      {pins.map(([x, y]) => <em style={`left:${x}%;top:${y}%;--y:${y}`}><svg viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.5" /></svg></em>)}
+      <div class="jr__p">{sheets.map((s, i) => <div style={`--i:${i}`}><b>{s}</b></div>)}</div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initJourney } from '../scripts/journey.ts';
+  const el = document.querySelector<HTMLElement>('[data-journey]');
+  if (el) initJourney(el);
+</script>

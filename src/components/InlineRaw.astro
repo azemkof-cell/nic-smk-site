@@ -1,0 +1,5 @@
+---
+/** SVG без обрезки, как есть */
+interface Props { raw: string }
+---
+<Fragment set:html={Astro.props.raw} />

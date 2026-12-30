@@ -23,7 +23,7 @@ const Minus = () => (
   </span>
 );
 
-export default function PackagesBlock({ phone, idPrefix = 'pk' }: { phone: string; idPrefix?: string }) {
+export default function PackagesBlock({ phone, idPrefix = 'pk', bare }: { phone: string; idPrefix?: string; bare?: boolean }) {
   const [sel, setSel] = useState(P.find((p) => p.recommended)?.id || P[0].id);
   const [lead, setLead] = useState({ addr: '', months: '3', org: '', name: '', phone: '' });
   const [consent, setConsent] = useState(false);
@@ -76,17 +76,15 @@ export default function PackagesBlock({ phone, idPrefix = 'pk' }: { phone: strin
 
   return (
     <div>
+      {!bare && (
       <div class="section-head section-head--row" style="margin-bottom:28px">
         <div style="max-width:720px">
           <div class="eyebrow">Пакеты для строек с монолитом</div>
           <h2 class="h2 h2--sm" style="margin-top:10px">Фиксированная цена за объект в месяц</h2>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <span class="pill">За объект / месяц</span>
-          <span class="pill">Без НДС</span>
-          <a class="pill" href="/kalkulyator?type=asphalt">Дороги и благоустройство: калькулятор</a>
-        </div>
+        <p style="margin:0;max-width:420px;color:var(--muted)">Цены без НДС. Для дорог и благоустройства удобнее <a href="/kalkulyator?type=asphalt">калькулятор</a>.</p>
       </div>
+      )}
 
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
         <span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--accent);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center">1</span>
@@ -113,7 +111,7 @@ export default function PackagesBlock({ phone, idPrefix = 'pk' }: { phone: strin
                 {p.recommended && <span class="pk-badge">РЕКОМЕНДУЕМ</span>}
               </span>
               <span class="pk-card__desc">{p.description}</span>
-              <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+              <span style="display:flex;flex-direction:column;gap:4px">
                 <span class="pk-card__price">{fmt(p.price)}&nbsp;₽</span>
                 <span class="pk-card__desc" style="font-weight:700">за объект / мес.</span>
               </span>
@@ -128,7 +126,7 @@ export default function PackagesBlock({ phone, idPrefix = 'pk' }: { phone: strin
                   ) : (
                     <span key={t} class="pk-off" style="display:flex;gap:10px;align-items:flex-start">
                       <Minus />
-                      <span style="text-decoration:line-through">
+                      <span>
                         <span class="sr-only">Не входит: </span>
                         {t}
                       </span>
@@ -137,7 +135,7 @@ export default function PackagesBlock({ phone, idPrefix = 'pk' }: { phone: strin
                 )}
               </span>
               <span class="pk-card__mark" aria-hidden="true">
-                {on ? '✓ Пакет выбран' : 'Нажмите, чтобы выбрать'}
+                {on ? 'Выбран' : 'Выбрать'}
               </span>
             </button>
           );

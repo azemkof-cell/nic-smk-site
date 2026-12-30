@@ -1,0 +1,19 @@
+---
+/** Первый экран страницы услуги */
+import Crumbs from './Crumbs.astro';
+import type { Crumb } from '../layouts/Base.astro';
+interface Props { long?: boolean; title: string; lead: string; crumbs?: Crumb[]; bg?: string; dark?: boolean; scene?: boolean; full?: boolean; jump?: [string, string][] }
+const { title, lead, crumbs, bg, dark = false, scene = false, full = false, long = false, jump } = Astro.props;
+---
+<section class={'hero' + (dark ? ' hero--dark' : '') + (scene ? ' hero--scene' : '') + (full ? ' hero--full' : '')} style={(bg ? `--h:${bg};` : '') + (dark ? '--hc:#fff' : '')}>
+  <div class="hero__in">
+    <div class="hero__t">
+      {crumbs && <Crumbs items={crumbs} />}
+      <h1 class={"h1" + (long ? " h1--w" : "")} set:html={title} />
+      <p class="lead">{lead}</p>
+      <div class="hero__a"><slot /></div>
+      {jump && <nav class="hero__j" aria-label="Разделы страницы">{jump.map(([n, h]) => <a href={h}>{n}</a>)}</nav>}
+    </div>
+    <div class="hero__v"><slot name="visual" /></div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+/** Стройконтроль: первый экран и выбор объекта контроля */
+import Crumbs from './Crumbs.astro';
+import Scene from './Scene.astro';
+import type { Crumb } from '../layouts/Base.astro';
+interface Props { crumbs: Crumb[] }
+const { crumbs } = Astro.props;
+const O = [
+  { id: 'house', tab: 'Здания', title: 'Здания', text: 'Жилые дома, школы, больницы, офисы, торговые центры и склады.', list: ['Котлован, фундамент и скрытые работы', 'Каркас: арматура, сварка, прочность монолита', 'Инженерные сети, фасад и кровля'], calc: '/kalkulyator?type=sk&ind=house' },
+  { id: 'road', tab: 'Дороги', title: 'Дороги и улицы', text: 'Автомобильные дороги, улицы, проезды и тротуары.', list: ['Керны и толщина слоёв дорожной одежды', 'Уплотнение грунта, песка и щебня', 'Ровность покрытия и исполнительная съёмка'], calc: '/kalkulyator?type=sk&ind=trans' },
+  { id: 'bridge', tab: 'Мосты и сооружения', title: 'Мосты и сооружения', text: 'Мосты, эстакады, плотины и другие инженерные сооружения.', list: ['Прочность, водонепроницаемость и морозостойкость бетона', 'Ультразвуковой контроль сварных швов', 'Защитные покрытия и гидроизоляция'], calc: '/kalkulyator?type=sk&ind=trans' },
+  { id: 'yard', tab: 'Благоустройство', title: 'Благоустройство дворов', text: 'Дворовые проезды, парковки, площадки, дорожки и плитка.', list: ['Керны асфальта и толщина слоёв', 'Уплотнение оснований под плитку и площадки', 'Замер площадей и исполнительная схема'], calc: '/kalkulyator?type=sk' },
+  { id: 'nets', tab: 'Сети и котельные', title: 'Наружные сети и котельные', text: 'Теплосети, водопровод, канализация, кабельные линии и котельные.', list: ['Трасса и глубина подземных коммуникаций', 'Герметичность трубопроводов и поиск утечек', 'Кабельные линии и электроустановки до 1000 В'], calc: '/kalkulyator?type=sk' },
+] as const;
+---
+<div class="ob" data-objects>
+  <section class="hero hero--scene">
+    <div class="hero__in">
+      <div class="hero__t">
+        <Crumbs items={crumbs} />
+        <h1 class="h1">Строительный контроль</h1>
+        <p class="lead">Проверяем со стороны заказчика, что работы идут по проекту, нормативам и договору. Принимаем скрытые работы, фиксируем замечания и контролируем их устранение, ведём исполнительную документацию до сдачи объекта.</p>
+        <div class="hero__a"><a href="/kalkulyator?type=sk" class="btn btn--accent btn--lg">Рассчитать стоимость</a><a href="#zayavka" class="btn btn--outline btn--lg">Обсудить объект</a></div>
+        <nav class="hero__j" aria-label="Разделы страницы"><a href="#pp-h">Цена</a><a href="#inc-h">Что входит</a><a href="#sro-h">Допуски СРО</a></nav>
+      </div>
+      <div class="hero__v">{O.map((o, i) => <div data-scene hidden={i > 0}><Scene name={o.id} alt={o.title} eager={i === 0} /></div>)}</div>
+    </div>
+  </section>
+  <div class="ob__bar"><div role="tablist" aria-label="Объекты контроля"><span aria-hidden="true">Какие объекты контролируем</span>{O.map((o, i) => <button type="button" role="tab" id={'ob-t-' + o.id} aria-controls={'ob-p-' + o.id} aria-selected={i === 0 ? 'true' : 'false'} data-tab>{o.tab}</button>)}</div></div>
+  <div class="ob__s">{O.map((o, i) => (
+    <div class="container ob__p" role="tabpanel" id={'ob-p-' + o.id} aria-labelledby={'ob-t-' + o.id} data-panel hidden={i > 0}>
+      <div><h2>{o.title}</h2><p>{o.text}</p></div>
+      <ul>{o.list.map((t) => <li>{t}</li>)}</ul>
+      <a href={o.calc} class="btn btn--dark">Рассчитать контроль</a>
+    </div>
+  ))}</div>
+</div>
+<script>
+  import '../scripts/objects.ts';
+</script>
