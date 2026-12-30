@@ -43,8 +43,8 @@ export default function Lead({ title, direction, phone, chats, photo, back, cut 
     <div class="ld ld--talk" ref={root}>
         <div class="ld__in tk">
           <div class={'tk__i tk__i--' + cut}>
-            {back && <div class="tk__bg" aria-hidden="true"><img src={back} alt="" loading="lazy" decoding="async" /></div>}
-            <img class="tk__f" src={photo} alt={alt} loading="lazy" decoding="async" />
+            {back && <div class="tk__bg" aria-hidden="true"><img src={back} alt="" loading="lazy" /></div>}
+            <img class="tk__f" src={photo} alt={alt} loading="lazy" />
           </div>
           <div class="tk__m">
           <h2 id="zayavka-h">{title}</h2>
