@@ -1,13 +1,13 @@
 ---
+import ScanDemo from '../components/ScanDemo.astro';
 import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Hero from '../components/Hero.astro';
+import hammer from '../assets/scene/hammer.webp';
 import Steps from '../components/Steps.astro';
 import CallbackSection from '../components/CallbackSection.astro';
-import InlineSvg from '../components/InlineSvg.astro';
 import PackagesBlock from '../components/islands/PackagesBlock';
 import { contacts, packages } from '../lib/data';
 import { fmt } from '../lib/format';
-import ndtSvg from '../assets/img/monolit-ndt.svg?raw';
 
 const crumbs = [{ name: 'Контроль прочности монолитных конструкций', href: '/kontrol-monolita' }];
 const schema = [{
@@ -17,23 +17,11 @@ const schema = [{
 }];
 ---
 <Base title="Контроль прочности монолитных конструкций | НИЦ СМК" description="Сплошной контроль прочности бетона во всех монолитных конструкциях. Фиксированная цена от 75 000 ₽ за объект в месяц, протоколы аккредитованной лаборатории." crumbs={crumbs} schema={schema}>
-  <section class="hero-light">
-    <div class="container" style="padding-top:40px;padding-bottom:88px">
-      <Crumbs items={crumbs} />
-      <div class="split" style="margin-top:36px">
-        <div style="display:flex;flex-direction:column;gap:22px">
-          <span class="eyebrow">Лабораторный контроль бетона</span>
-          <h1 class="h1" style="font-size:clamp(28px,4.2vw,54px);line-height:1.16">Сплошной контроль прочности монолитных конструкций</h1>
-          <p class="lead">Для строек с монолитными конструкциями. Проверяем фактическую прочность бетона во всех конструкциях объекта: фундаментах, плитах, стенах, колоннах. Выдаём протоколы аккредитованной лаборатории. Фиксированная цена за объект в месяц.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a href="#pakety" class="btn btn--accent btn--lg">Выбрать пакет</a>
-            <a href="#zayavka" class="btn btn--outline btn--lg">Обсудить объект</a>
-          </div>
-        </div>
-        <figure class="photo photo--43 svg-fig"><InlineSvg raw={ndtSvg} label="Инженер определяет прочность бетона в колонне неразрушающим методом по участкам" /></figure>
-      </div>
-    </div>
-  </section>
+  <Hero jump={[['Цены', '#pakety'], ['Как проводим', '#m-h'], ['Методы', '#meth-h']]} crumbs={crumbs} bg="#CFD0CC" title="Контроль прочности монолитных конструкций" lead="Проверяем фактическую прочность бетона во всех конструкциях объекта: фундаментах, плитах, стенах, колоннах. Выдаём протоколы аккредитованной лаборатории. Фиксированная цена за объект в месяц.">
+    <a href="#pakety" class="btn btn--accent btn--lg">Выбрать пакет</a>
+    <a href="#zayavka" class="btn btn--outline btn--lg">Обсудить объект</a>
+    <img slot="visual" src={hammer.src} alt="Прибор для измерения прочности прижат к бетону с размеченной сеткой" width="878" height="876" />
+  </Hero>
 
   <section id="pakety" class="container" style="padding-top:64px;padding-bottom:40px;scroll-margin-top:80px">
     <PackagesBlock client:visible phone={contacts.phone} idPrefix="pk-mon" />
@@ -46,12 +34,14 @@ const schema = [{
         <h2 class="card-title card-title--lg" id="post-h" style="margin-top:8px">Стационарный пост лаборатории на объекте</h2>
         <p style="margin:8px 0 0;color:var(--text-2)">Лаборант постоянно на площадке: приёмка каждой партии бетона, изготовление и испытание образцов, контроль укладки и твердения, ведение документации.</p>
       </div>
-      <div style="text-align:right">
+      <div class="post-p">
         <div style="font-family:var(--f-display);font-size:28px;font-weight:600">от {fmt(packages.stationaryPost.priceFrom)}&nbsp;₽</div>
         <div style="color:var(--muted)">в месяц, без НДС</div>
       </div>
     </div>
   </section>
+
+  <ScanDemo />
 
   <section class="container" style="padding-top:88px;padding-bottom:40px" aria-labelledby="m-h">
     <h2 class="h2 h2--sm" id="m-h" style="margin-bottom:32px">Как проводим контроль</h2>
@@ -75,5 +65,5 @@ const schema = [{
     </div>
   </section>
 
-  <CallbackSection title="Подберём пакет под ваш объект" text="Расскажите об объекте. Поможем выбрать пакет и перезвоним в течение 30 минут." direction="Контроль прочности монолитных конструкций" />
+  <CallbackSection cut="hammer" title="Подберём пакет под ваш объект" text="Расскажите об объекте. Поможем выбрать пакет и перезвоним в течение 30 минут." direction="Контроль прочности монолитных конструкций" />
 </Base>

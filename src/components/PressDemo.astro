@@ -1,0 +1,21 @@
+---
+/** Пресс: 3D-сцена, посчитанная заранее. Шесть кадров нагружения, ролик разрушения и кадр после (public/video/cube*) */
+const shots = [0, 1, 2, 3, 4, 5].map((i) => `/video/cube-${i}.webp`);
+---
+<section class="press" data-press data-shots={shots.join(' ')} data-end="/video/cube-end.webp" aria-labelledby="press-h">
+  <div class="press__v"><img src={shots[0]} alt="Бетонный кубик между стальными плитами пресса" width="1920" height="1080" loading="lazy" decoding="async" /><canvas width="1920" height="1080" aria-hidden="true"></canvas><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="/video/cube.mp4" data-phone="/video/cube-m.mp4" type="video/mp4" /></video></div>
+  <div class="press__c">
+    <h2 class="h2 h2--sm" id="press-h">Как узнают прочность бетона</h2>
+    <p>Образец сжимают прессом до разрушения. Попробуйте сами.</p>
+    <div class="press__r"><div><b data-kn>0 кН</b>нагрузка</div><div><b data-mpa>0 МПа</b>прочность</div></div>
+    <input type="range" min="0" max="340" step="1" value="0" aria-label="Нагрузка пресса, килоньютоны" />
+    <button type="button" class="btn btn--accent btn--lg" data-go style="align-self:flex-start;min-width:270px">Сжать до разрушения</button>
+    <p data-state aria-live="polite" style="font-weight:600">Нажмите кнопку или тяните ползунок.</p>
+    <p class="press__f">Показан условный куб 100 мм, масштабный коэффициент 0,95.</p>
+  </div>
+</section>
+<script>
+  import { initPress } from '../scripts/press.ts';
+  const el = document.querySelector<HTMLElement>('[data-press]');
+  if (el) initPress(el);
+</script>

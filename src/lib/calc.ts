@@ -146,7 +146,7 @@ export const TYPES: CalcType[] = [
   },
   {
     id: 'asphalt',
-    label: 'Асфальто­бетонное покрытие',
+    label: 'Асфальтобетонное покрытие',
     sub: 'дороги, тротуары, дворы',
     note: 'Отбор кернов и испытания покрытия при приёмке работ.',
     fields: [
@@ -209,7 +209,7 @@ export const TYPES: CalcType[] = [
         const name = 'Исполнительная геодезическая съёмка покрытия (ГНСС / электронный тахеометр) с определением фактической площади';
         const norm = 'СП 126.13330.2017, ГОСТ Р 51872-2024';
         if (A * gp < g.minPrice) out.push(L(name, norm, 'до ' + loc(Math.floor(g.minPrice / gp)) + ' м²: минимальная стоимость', 1, 'объект', own(g.minPrice)));
-        else out.push(L(name, norm, a + ' м² × ' + loc(gp) + ' ₽ (до 5 000 м²: 8 ₽, до 20 000 м²: 5,5 ₽, свыше: 4 ₽)', A, 'м²', own(gp)));
+        else out.push(L(name, norm, a + ' м² × ' + loc(gp) + ' ₽ (' + g.tiers.map((t) => (t.upToM2 == null ? 'свыше' : 'до ' + loc(t.upToM2) + ' м²') + ': ' + loc(t.pricePerM2) + ' ₽').join(', ') + ')', A, 'м²', own(gp)));
       }
       if (v.sch) {
         const sh = Math.max(1, C(A / cfg.schemeM2PerSheet));

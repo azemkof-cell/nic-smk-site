@@ -1,20 +1,27 @@
 ---
-import CallbackForm from './islands/CallbackForm';
+/** Заявка на звонок: три коротких шага. Слева своя сцена для каждой услуги, фон растворяется в странице */
+import Lead from './islands/Lead';
+import specialist from '../assets/cut/specialist.webp';
+import electric from '../assets/cut/electric.webp';
+import survey from '../assets/cut/survey.webp';
+import materials from '../assets/cut/materials.webp';
+import column from '../assets/cut/column.webp';
+import house from '../assets/cut/bg-house.webp';
+import yard from '../assets/cut/bg-yard.webp';
+import panel from '../assets/cut/bg-panel.webp';
+import brick from '../assets/cut/bg-brick.webp';
+import duo from '../assets/cut/duo.webp';
 import { contacts, social } from '../lib/data';
-interface Props { title?: string; text?: string; direction?: string; id?: string }
-const { title = 'Остались вопросы? Перезвоним за 30 минут', text = 'Опишите объект и задачу. Подберём состав работ и бесплатно проконсультируем.', direction, id = 'zayavka' } = Astro.props;
+const CUTS = {
+  specialist: [specialist, 'Инженер стройконтроля в чёрной толстовке со значком НИЦ СМК'], electric: [electric, 'Инженер электролаборатории в сером свитшоте с измерителем'], survey: [survey, 'Инженер в чёрном поло осматривает стену с фонарём'],
+  guest: [survey, 'Инженер НИЦ СМК в чёрном поло со значком'],
+  lab: [materials, 'Образцы: бетонные кубы, керны, арматура, асфальтобетон, кирпич, песок и щебень'], hammer: [column, 'Инженер проверяет прочность бетонной колонны молотком Шмидта'], duo: [duo, 'Инженеры НИЦ СМК, сверяют чертёж с планшетом'],
+} as const;
+const BACK: Record<string, { src: string }> = { specialist: house, guest: yard, duo: yard, electric: panel, survey: brick };
+interface Props { title?: string; text?: string; direction?: string; id?: string; cut?: keyof typeof CUTS }
+const { title = 'Остались вопросы? Перезвоним за 30 минут', direction, id = 'zayavka', cut = 'duo' } = Astro.props;
+const chats: [string, string][] = [['Telegram', social.telegram], ['WhatsApp', social.whatsapp], ['MAX', social.max]];
 ---
-<section class="container" id={id} style="padding-top:56px;padding-bottom:104px;scroll-margin-top:80px" aria-labelledby={id + '-h'}>
-  <div class="cta-form">
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <h2 class="h2 h2--sm" id={id + '-h'} style="font-size:clamp(26px,3vw,40px)">{title}</h2>
-      <p style="margin:0;color:var(--on-ink);font-size:17px">{text}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
-        <a href={social.telegram} class="btn btn--ghost btn--sm" rel="noopener">Telegram</a>
-        <a href={social.whatsapp} class="btn btn--ghost btn--sm" rel="noopener">WhatsApp</a>
-        <a href={social.max} class="btn btn--ghost btn--sm" rel="noopener">MAX</a>
-      </div>
-    </div>
-    <CallbackForm client:visible source="callback" phone={contacts.phone} direction={direction} />
-  </div>
+<section class="cb" id={id} aria-labelledby={'zayavka-h'}>
+  <Lead client:visible title={title} direction={direction} phone={contacts.phone} chats={chats} photo={CUTS[cut][0].src} back={BACK[cut]?.src} cut={cut} alt={CUTS[cut][1]} />
 </section>

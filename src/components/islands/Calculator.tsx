@@ -9,6 +9,8 @@ import KpView from './KpView';
 import PhoneInput from './PhoneInput';
 import { focusFirst, phoneOk, PHONE_ERR, useLead } from './useLead';
 
+const ICON: Record<string, string> = {'sk': 'M9 8h22v28H9zM15 4h10v8H15zM14 24l5 5 9-11', 'asphalt': 'M4 13l16-8 16 8-16 8zM4 21l16 8 16-8M4 28l16 8 16-8', 'soil': 'M20 4v13M13 4h14M11 17h18v8H11zM4 30h32M8 36h3M18.500 36h3M29 36h3', 'concrete': 'M4 7h32v7H4zM9 14v19M16 14v19M24 14v19M31 14v19M4 33h32', 'hydro': 'M20 4c7 9 10 13 10 17a10 10 0 0 1-20 0c0-4 3-8 10-17zM4 36h32', 'weld': 'M4 25h12v9H4zM24 25h12v9H24zM16 34l4-9 4 9zM20 5v11M10 9l5 8M30 9l-5 8', 'anchor': 'M12 4h16v8H12zM16.500 12v21l3.500 4 3.500-4V12M16.500 18l7 4M16.500 25l7 4', 'ladder': 'M12 3v34M28 3v34M12 9h16M12 17h16M12 25h16M12 33h16', 'survey': 'M5 36V6h17v9M10 12h2M16 12h2M10 19h2M10 26h2M5 36h13M33 24a7 7 0 1 1-14 0a7 7 0 0 1 14 0M31 30l6 6'};
+
 const Step = ({ n }: { n: number }) => (
   <span aria-hidden="true" style="flex:none;margin-top:1px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--accent);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center">
     {n}
@@ -123,6 +125,7 @@ export default function Calculator({ phone }: { phone: string }) {
           <div class="calc__types" role="group" aria-label="Тип работ">
             {TYPES.map((t) => (
               <button key={t.id} type="button" class="calc__type" aria-pressed={t.id === type} onClick={() => pick(t.id)}>
+                <svg viewBox="0 0 40 40" aria-hidden="true"><path d={ICON[t.id]} /></svg>
                 <span lang="ru" class="calc__type-l">{t.label}</span>
                 <span class="calc__type-s">{t.sub}</span>
               </button>

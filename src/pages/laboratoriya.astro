@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Hero from '../components/Hero.astro';
+import PressDemo from '../components/PressDemo.astro';
+import mat from '../assets/scene/materials.webp';
 import Icon from '../components/Icon.astro';
 import Steps from '../components/Steps.astro';
 import CallbackSection from '../components/CallbackSection.astro';
@@ -50,19 +52,12 @@ const schema = [{
 }];
 ---
 <Base title="Испытательная лаборатория в Москве | НИЦ СМК" description="Аккредитованная испытательная лаборатория (RU.АСК.ИЛ.1132): бетон, грунты, щебень, асфальтобетон, металл и сварка. Цены на испытания и протоколы." crumbs={crumbs} schema={schema}>
-  <section class="hero-light">
-    <div class="container" style="padding-top:40px;padding-bottom:88px">
-      <Crumbs items={crumbs} />
-      <div class="split" style="margin-top:36px">
-        <div style="display:flex;flex-direction:column;gap:22px">
-          <span class="eyebrow">Испытательная лаборатория ООО «НИЦ СМК»</span>
-          <h1 class="h1 h1--md">Аккреди&shy;тованная испытательная лаборатория</h1>
-          <p class="lead" style="max-width:600px">Испытания строительных материалов, изделий и конструкций в пределах области аккредитации. По результатам выдаём протоколы испытаний.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a href="#zayavka" class="btn btn--accent btn--lg">Заказать испытания</a>
-            <a href="#scope" class="btn btn--outline btn--lg">Область аккредитации</a>
-          </div>
-        </div>
+  <Hero jump={[['Аттестат', '#att'], ['Цены', '#what-h'], ['Как заказать', '#ord-h']]} crumbs={crumbs} bg="#252628" dark title="Испытательная лаборатория" lead="Испытания строительных материалов, изделий и конструкций в пределах области аккредитации. По результатам выдаём протоколы испытаний.">
+    <a href="#zayavka" class="btn btn--accent btn--lg">Заказать испытания</a>
+    <a href="#scope" class="btn btn--outline btn--lg">Область аккредитации</a>
+    <img slot="visual" src={mat.src} alt="Образцы: песок, щебень, бетон, асфальтобетон, грунт, раствор, арматура, сварной шов" width="878" height="876" />
+  </Hero>
+  <section id="att" class="container" style="padding-top:64px;scroll-margin-top:80px">
         <div class="comp-card" style="border-radius:24px">
           <h2 style="margin:0;font-size:20px;font-weight:800">Аттестат аккредитации</h2>
           <dl class="kv">
@@ -74,13 +69,11 @@ const schema = [{
             <dt>Адрес лаборатории</dt><dd>127081, г. Москва, ул. Вилюйская, д. 11, стр. 3</dd>
           </dl>
           <div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:700">
-            <a href="/docs/attestat-akkreditacii.pdf" style="color:var(--accent)">Аттестат (PDF)</a>
-            <a href="/docs/oblast-akkreditacii.pdf" style="color:var(--accent)">Область аккредитации (PDF)</a>
+            <a href="/docs/attestat-akkreditacii.pdf" style="color:var(--accent)">Посмотреть аттестат</a>
+            <a href="/docs/oblast-akkreditacii.pdf" style="color:var(--accent)">Область аккредитации</a>
             <a href="https://pub.fsa.gov.ru/ral" rel="noopener" target="_blank" style="color:var(--accent)">Проверить в реестре ФСА <span class="sr-only">(откроется в новой вкладке)</span></a>
           </div>
         </div>
-      </div>
-    </div>
   </section>
 
   <section class="container" style="padding-top:88px" aria-labelledby="gal-h">
@@ -126,6 +119,9 @@ const schema = [{
     </div>
   </section>
 
+  <div style="height:72px"></div>
+  <PressDemo />
+
   <section id="scope" class="container section" style="scroll-margin-top:80px" aria-labelledby="scope-h">
     <h2 class="h2 h2--sm" id="scope-h">Область аккредитации</h2>
     <p style="margin:10px 0 32px;color:var(--muted);max-width:680px">28 объектов испытаний. Выберите группу, чтобы увидеть перечень.</p>
@@ -145,7 +141,7 @@ const schema = [{
     </div>
   </section>
 
-  <CallbackSection title="Нужны испытания?" text="Опишите материал и объём. Подберём испытания и перезвоним в течение 30 минут. Или выберите объект в калькуляторе: состав испытаний и КП сформируются сразу." direction="Лабораторные испытания" />
+  <CallbackSection cut="lab" title="Нужны испытания?" text="Опишите материал и объём. Подберём испытания и перезвоним в течение 30 минут. Или выберите объект в калькуляторе: состав испытаний и КП сформируются сразу." direction="Лабораторные испытания" />
 </Base>
 
 <script>

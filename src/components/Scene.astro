@@ -1,0 +1,24 @@
+---
+/** Объект: чертёж, построенное поверх, точки проверки */
+import InlineRaw from './InlineRaw.astro';
+import house from '../assets/scene/house.webp'; import houseD from '../assets/scene/houseD.webp'; import houseS from '../assets/scene/house.svg?raw';
+import road from '../assets/scene/road.webp'; import roadD from '../assets/scene/roadD.webp'; import roadS from '../assets/scene/road.svg?raw';
+import bridge from '../assets/scene/bridge.webp'; import bridgeD from '../assets/scene/bridgeD.webp'; import bridgeS from '../assets/scene/bridge.svg?raw';
+import yard from '../assets/scene/yard.webp'; import yardS from '../assets/scene/yard.svg?raw';
+import nets from '../assets/scene/nets.webp'; import netsS from '../assets/scene/nets.svg?raw';
+const M = {
+  house: [house, houseD, houseS], road: [road, roadD, roadS], bridge: [bridge, bridgeD, bridgeS],
+  yard: [yard, null, yardS], nets: [nets, null, netsS],
+} as const;
+interface Props { name: keyof typeof M; alt: string; eager?: boolean }
+const { name, alt, eager = false } = Astro.props;
+const [img, draw, svg] = M[name];
+// вместо плоского кружка — объёмная точка с волной
+const dot = svg.replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="9" fill="#ffffff"[^>]*\/>/g, (_, x, y) => `<circle class="pw" cx="${x}" cy="${y}" r="17"/><image href="/video/orb.webp" x="${+x - 19}" y="${+y - 19}" width="38" height="38"/>`);
+const loading = eager ? 'eager' : 'lazy';
+---
+<div class="sc">
+  {draw && <img src={draw.src} alt="" width="1088" height="924" loading={loading} />}
+  <img class="up" src={img.src} alt={alt} width="1088" height="924" loading={loading} />
+  <InlineRaw raw={dot} />
+</div>

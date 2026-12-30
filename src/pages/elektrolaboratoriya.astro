@@ -1,9 +1,9 @@
 ---
+import RcdDemo from '../components/RcdDemo.astro';
 import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
-import InlineSvg from '../components/InlineSvg.astro';
+import Hero from '../components/Hero.astro';
+import cable from '../assets/scene/cable.webp';
 import CallbackSection from '../components/CallbackSection.astro';
-import elSvg from '../assets/img/elektro.svg?raw';
 
 const crumbs = [{ name: 'Электролаборатория', href: '/elektrolaboratoriya' }];
 const tests = [
@@ -26,28 +26,16 @@ const tests = [
 const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Испытания и измерения электроустановок до 1000 В', provider: { '@id': 'https://nic-smk.ru/#org' }, areaServed: 'Москва и Московская область' }];
 ---
 <Base title="Электролаборатория до 1000 В в Москве | НИЦ СМК" description="Приёмо-сдаточные испытания и измерения электроустановок до 1000 В. Электролаборатория в реестре Ростехнадзора (№ 10041). Технический отчёт с протоколами." crumbs={crumbs} schema={schema}>
-  <section class="hero-light">
-    <div class="container" style="padding-top:40px;padding-bottom:88px">
-      <Crumbs items={crumbs} />
-      <div class="split" style="margin-top:36px">
-        <div style="display:flex;flex-direction:column;gap:22px">
-          <span class="eyebrow">Электроизмерительная лаборатория</span>
-          <h1 class="h1 h1--md">Испытания и измерения электро&shy;установок до 1000&nbsp;В</h1>
-          <p class="lead" style="max-width:600px">Выполняем приёмо-сдаточные испытания электрооборудования и электроустановок переносным комплектом приборов. Оформляем технический отчёт с протоколами измерений.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a href="#zayavka" class="btn btn--accent btn--lg">Заказать испытания</a>
-          </div>
-        </div>
-        <div class="comp-card" style="border-radius:24px;padding:20px 20px 28px">
-          <figure class="photo svg-fig" style="aspect-ratio:4/3;border-radius:16px;margin-bottom:6px"><InlineSvg raw={elSvg} label="Измерение сопротивления изоляции в электрощите" /></figure>
-          <h2 style="margin:0;font-size:20px;font-weight:800">Свидетельство о регистрации электролаборатории</h2>
-          <div style="color:var(--on-ink)">Рег. № 10041 от 18.07.2025</div>
-          <div style="color:var(--on-ink)">Межрегиональное технологическое управление Федеральной службы по экологическому, технологическому и атомному надзору (Ростехнадзор)</div>
-          <a href="/docs/svidetelstvo-elektrolaboratorii.pdf" style="color:var(--accent);font-weight:700;font-size:14px">Копия свидетельства (PDF)</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Hero jump={[['Свидетельство', '#svid'], ['Виды испытаний', '#t-h'], ['Когда нужны', '#w-h']]} long crumbs={crumbs} bg="#F2BC34" title="Испытания электроустановок до&nbsp;1000&nbsp;В" lead="Выполняем приёмо-сдаточные испытания электрооборудования и электроустановок переносным комплектом приборов. Оформляем технический отчёт с протоколами измерений.">
+    <a href="#zayavka" class="btn btn--accent btn--lg">Заказать испытания</a>
+    <img slot="visual" src={cable.src} alt="Силовой кабель в разрезе с медными жилами" width="878" height="876" />
+  </Hero>
+  <section id="svid" class="on-ink" style="scroll-margin-top:80px"><div class="container" style="padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:16px 56px;align-items:center;justify-content:space-between">
+    <div style="max-width:820px"><h2 class="card-title card-title--lg">Свидетельство о регистрации электролаборатории № 10041 от 18.07.2025</h2><p style="margin:8px 0 0;color:var(--on-ink)">Межрегиональное технологическое управление Федеральной службы по экологическому, технологическому и атомному надзору (Ростехнадзор)</p></div>
+    <a href="/docs/svidetelstvo-elektrolaboratorii.pdf" class="btn btn--accent">Посмотреть свидетельство</a>
+  </div></section>
+
+  <RcdDemo />
 
   <section class="container section" aria-labelledby="t-h">
     <h2 class="h2 h2--sm" id="t-h" style="margin-bottom:8px">Виды испытаний и измерений</h2>
@@ -70,5 +58,5 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: '�
     </div>
   </section>
 
-  <CallbackSection title="Рассчитаем стоимость электро­измерений" text="Пришлите однолинейную схему или описание объекта. Рассчитаем стоимость за 30 минут." direction="Электролаборатория" />
+  <CallbackSection cut="electric" title="Рассчитаем стоимость электроизмерений" text="Пришлите однолинейную схему или описание объекта. Рассчитаем стоимость за 30 минут." direction="Электролаборатория" />
 </Base>

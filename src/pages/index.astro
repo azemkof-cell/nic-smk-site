@@ -3,87 +3,82 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Docs from '../components/Docs.astro';
-import Steps from '../components/Steps.astro';
+import Journey from '../components/Journey.astro';
+import Goals from '../components/Goals.astro';
 import CallbackSection from '../components/CallbackSection.astro';
-import PackagesBlock from '../components/islands/PackagesBlock';
-import { contacts, social } from '../lib/data';
+import { fmt } from '../lib/format';
+import Scene from '../components/Scene.astro';
+import { compute } from '../lib/calc';
+import { packages, rateById, rates, social } from '../lib/data';
+import roadImg from '../assets/scene/road.webp';
+import hammerImg from '../assets/scene/hammer.webp';
+import matImg from '../assets/scene/materials.webp';
+import cableImg from '../assets/scene/cable.webp';
+import crackImg from '../assets/scene/beacon.webp';
 import lab1 from '../assets/img/lab-964eb733.jpg';
 import lab2 from '../assets/img/lab-4caaa27e.jpg';
 import lab3 from '../assets/img/lab-eb3896da.jpg';
 
+const calcRows: [string, string][] = [['Асфальт двора, 2 000 м²', fmt(compute('asphalt', { kind: 'yard', area: '2000' }).total)], ['Обследование, 1 000 м²', fmt(compute('survey', { area: '1000' }).total)], ['Образцы бетона, 300 м³', fmt(compute('concrete', { vol: '300', pours: '6' }).total)]];
+const rateRows: [string, string][] = [['Керн асфальтобетона', fmt(rateById(53)!.price)], ['Серия бетонных кубов', fmt(rateById(10)!.price)], ['Ультразвук, участок', fmt(rateById(9)!.price)]];
+
+const objects = [
+  ['house', 'Здания', 'Строящийся дом в разрезе'],
+  ['road', 'Дороги', 'Дорога в разрезе: слои покрытия и основания'],
+  ['bridge', 'Мосты и сооружения', 'Мост и плотина'],
+  ['yard', 'Благоустройство', 'Двор с площадкой, парковкой и плиткой'],
+  ['nets', 'Сети и котельные', 'Подземные сети и котельная'],
+] as const;
 const services = [
-  { href: '/stroitelnyj-kontrol', icon: 'helmet', title: 'Строительный контроль', text: 'Контроль работ на объекте по проекту и нормам, приёмка скрытых работ, исполнительная документация.' },
-  { href: '/kontrol-monolita', icon: 'grid', title: 'Контроль прочности монолита', text: 'Сплошной контроль прочности бетона в монолитных конструкциях. Пакеты от 75 000 ₽ в месяц.' },
-  { href: '/laboratoriya', icon: 'flask', title: 'Испытательная лаборатория', text: 'Бетон, растворы, нерудные материалы, грунты, асфальтобетон, металл и сварные соединения.' },
-  { href: '/elektrolaboratoriya', icon: 'bolt', title: 'Электро\u00ADлаборатория', text: 'Приёмо-сдаточные испытания и измерения электроустановок напряжением до 1000 В.' },
-  { href: '/obsledovanie', icon: 'search', title: 'Обследование зданий', text: 'Оценка технического состояния конструкций с выдачей технического отчёта.' },
+  { href: '/stroitelnyj-kontrol', wide: true, fit: true, bg: '#F2BC34', img: roadImg, title: 'Строительный контроль', text: 'Здания, дороги, мосты, благоустройство и сети. Проверяем работы по проекту и нормам, принимаем скрытые работы, ведём исполнительную документацию.' },
+  { href: '/kontrol-monolita', wide: true, bg: '#CFD0CC', img: hammerImg, pos: '0 60%', title: 'Контроль прочности монолита', text: 'Сплошной контроль прочности бетона в монолитных конструкциях. Пакеты от 75 000 ₽ в месяц.' },
+  { href: '/laboratoriya', dark: true, bg: '#252628', img: matImg, title: 'Испытательная лаборатория', text: 'Бетон, растворы, нерудные материалы, грунты, асфальтобетон, металл и сварные соединения.' },
+  { href: '/elektrolaboratoriya', bg: '#F2BC34', img: cableImg, title: 'Электролаборатория', text: 'Приёмо-сдаточные испытания и измерения электроустановок напряжением до 1000 В.' },
+  { href: '/obsledovanie', bg: '#9F9B90', img: crackImg, title: 'Обследование зданий', text: 'Оценка технического состояния конструкций с выдачей технического отчёта.' },
 ];
 ---
 <Base title="НИЦ СМК: строительный контроль и испытательная лаборатория" description="Строительный контроль, контроль прочности монолита, аккредитованная лаборатория, электролаборатория и обследование зданий в Москве. КП онлайн за минуту.">
-  <section>
-    <div class="container home-hero">
-      <div style="display:flex;flex-direction:column;gap:28px">
-        <span class="badge-dot"><span aria-hidden="true"></span>Аккредитованная испытательная лаборатория · ГОСТ ISO/IEC 17025-2019</span>
-        <h1 class="h1">Строительный контроль и&nbsp;испытания <span class="marker">полного цикла</span></h1>
-        <p class="lead" style="max-width:580px">Строительный контроль, контроль прочности монолитных конструкций, лабораторные и электротехнические испытания, обследование зданий. Москва и Московская область.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="/kalkulyator" class="btn btn--accent btn--lg">Получить предложение <Icon name="arrow" size={18} width={2.2} /></a>
-          <a href="#docs" class="btn btn--outline btn--lg">Документы и допуски</a>
-        </div>
-      </div>
-      <div class="comp-card">
-        <h2 style="margin:0 0 4px;font-size:18px;font-weight:800">Подтверждённая компетентность</h2>
-        <div class="comp-card__i"><Icon name="medal" size={22} stroke="#F5C02B" width={1.8} /><div><div style="font-weight:700">Аттестат аккредитации № RU.АСК.ИЛ.1132</div><div class="comp-card__s">Испытательная лаборатория · 28 объектов испытаний</div></div></div>
-        <div class="comp-card__i"><Icon name="bolt" size={22} stroke="#F5C02B" width={1.8} /><div><div style="font-weight:700">Электролаборатория № 10041</div><div class="comp-card__s">Зарегистрирована в Ростехнадзоре · до 1000 В</div></div></div>
-        <div class="comp-card__i"><Icon name="shield" size={22} stroke="#F5C02B" width={1.8} /><div><div style="font-weight:700">Членство в СРО</div><div class="comp-card__s">Инженерные изыскания, проектирование, строительство</div></div></div>
-      </div>
+  <section class="vh">
+    <video class="vh__v" poster="/video/hero.webp" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-hero-video><source src="/video/hero-m.mp4" media="(max-width: 700px)" type="video/mp4" /><source src="/video/hero.mp4" type="video/mp4" /></video>
+    <div class="vh__in">
+      <h1 class="h1">Строительный контроль и&nbsp;испытания полного&nbsp;цикла</h1>
+      <p class="lead">Строительный контроль, контроль прочности монолитных конструкций, лабораторные и электротехнические испытания, обследование зданий. Москва и Московская область.</p>
+      <div class="hero__a"><a href="/kalkulyator" class="btn btn--accent btn--lg">Получить предложение</a><a href="#docs" class="btn btn--outline btn--lg">Документы и допуски</a></div>
     </div>
+    <button type="button" class="vh__p" data-video-toggle aria-label="Остановить видео">Пауза</button>
   </section>
-
-  <section class="container" aria-label="Цифры">
+  <Goals />
+  <section class="band" aria-label="Цифры"><div class="container" style="padding-top:44px;padding-bottom:48px">
     <div class="stats">
       <div><b>350+</b><span>объектов сопровождено</span></div>
-      <div><b>с 2020</b><span>года на рынке</span></div>
+      <div><b>2020</b><span>год начала работы</span></div>
       <div><b>28</b><span>объектов испытаний в области аккредитации</span></div>
-      <div><b>Онлайн</b><span>коммерческое предложение в калькуляторе</span></div>
+      <div><b>4,3</b><span>рейтинг на Яндекс Картах</span></div>
     </div>
+  </div></section>
+
+  <section class="ob" data-objects data-auto aria-labelledby="ob-h">
+    <div class="hero hero--scene"><div class="hero__in">
+      <div class="hero__t">
+        <h2 class="h2" id="ob-h">Здания, дороги, мосты, дворы и сети</h2>
+        <p class="lead">Контролируем не только бетон и не только дома. Выберите объект и посмотрите, что мы на нём проверяем.</p>
+        <div class="hero__a"><a href="/stroitelnyj-kontrol" class="btn btn--accent btn--lg">Что входит в стройконтроль</a></div>
+      </div>
+      <div class="hero__v">{objects.map(([id, , alt], i) => <div data-scene hidden={i > 0}><Scene name={id} alt={alt} /></div>)}</div>
+    </div></div>
+    <div class="ob__bar"><div role="tablist" aria-label="Объекты, на которых работаем"><span aria-hidden="true">Работаем на объектах</span>{objects.map(([, tab], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab>{tab}</button>)}</div></div>
   </section>
 
-  <section class="container" style="padding-top:112px;padding-bottom:40px" aria-labelledby="dir-h">
-    <div class="section-head">
-      <div class="eyebrow">Направления</div>
-      <h2 class="h2" id="dir-h" style="font-size:clamp(26px,3vw,40px)">Пять направлений, один подрядчик</h2>
-    </div>
-    <div class="grid grid--200">
+  <section class="dirs" aria-labelledby="dir-h">
+    <div class="container"><h2 class="h2" id="dir-h">Пять направлений, один подрядчик</h2></div>
+    <div class="dir">
       {services.map((s) => (
-        <a href={s.href} class="card service-card">
-          <span class="icon-tile"><Icon name={s.icon} size={26} stroke="#14171A" width={1.8} /></span>
-          <h3 class="card-title" lang="ru">{s.title}</h3>
-          <p>{s.text}</p>
-          <span class="link-arrow">Подробнее <Icon name="arrow" size={18} width={2.2} /></span>
+        <a href={s.href} class={s.wide ? 'w' : ''} style={`--c:${s.bg}` + (s.dark ? ';--tc:#fff' : '')}>
+          <div class="t"><h3 lang="ru">{s.title}</h3><p>{s.text}</p><span class="link-arrow">Подробнее</span></div>
+          <img class={s.fit ? 'fit' : ''} src={s.img.src} alt="" loading="lazy" width="880" height="780" style={s.pos ? `object-position:${s.pos}` : ''} />
         </a>
       ))}
     </div>
-  </section>
-
-  <section id="pakety" class="container" style="padding-top:64px;padding-bottom:40px;scroll-margin-top:80px">
-    <PackagesBlock client:visible phone={contacts.phone} idPrefix="pk-home" />
-  </section>
-
-  <section class="container" style="padding-top:24px" aria-label="Рейтинг">
-    <a href={social.yandexReviews} class="rating" rel="noopener">
-      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-        <span style="font-family:var(--f-display);font-size:44px;font-weight:600;line-height:1">4,3</span>
-        <div>
-          <div style="display:flex;gap:3px" role="img" aria-label="Рейтинг 4,3 из 5">
-            {[1, 2, 3, 4, 5].map((i) => <svg width="20" height="20" viewBox="0 0 24 24" fill={i <= 4 ? '#F5C02B' : '#E2E2DC'} aria-hidden="true"><path d="m12 2 3 7 7 .6-5.3 4.7L18.5 22 12 18l-6.5 4 1.8-7.7L2 9.6 9 9z" /></svg>)}
-          </div>
-          <div style="margin-top:4px;font-weight:700">Рейтинг на Яндекс Картах</div>
-          <div style="font-size:14px;color:var(--muted)">Клиенты отмечают оперативность, качество и соблюдение сроков</div>
-        </div>
-      </div>
-      <span class="link-arrow">Читать отзывы <Icon name="arrow" size={18} width={2.2} /></span>
-    </a>
   </section>
 
   <section class="container" style="padding-top:72px" aria-labelledby="lab-h">
@@ -102,6 +97,17 @@ const services = [
     </div>
   </section>
 
+  <Journey />
+
+  <section class="container" style="padding-top:88px" aria-labelledby="way-h">
+    <h2 class="h2" id="way-h" style="margin-bottom:28px">Сколько это стоит</h2>
+    <div class="ways">
+      <a href="/kalkulyator"><b>Калькулятор по объекту</b><span>Введите параметры, КП придёт за минуту.</span><span class="ways__p">{calcRows.map(([n, p]) => <span>{n}<strong>{p}&nbsp;₽</strong></span>)}</span><span class="link-arrow">Рассчитать</span></a>
+      <a href="/ceny"><b>Пакеты на контроль монолита</b><span>За объект в месяц, без НДС.</span><span class="ways__p">{packages.packages.map((x) => <span>{x.name}<strong>{fmt(x.price)}&nbsp;₽</strong></span>)}</span><span class="link-arrow">Сравнить пакеты</span></a>
+      <a href="/ceny/rascenki"><b>Единичные расценки</b><span>{rates.length} позиций с поиском, без НДС.</span><span class="ways__p">{rateRows.map(([n, p]) => <span>{n}<strong>{p}&nbsp;₽</strong></span>)}</span><span class="link-arrow">Открыть прайс</span></a>
+    </div>
+  </section>
+
   <section id="docs" class="container" style="padding-top:72px;padding-bottom:72px;scroll-margin-top:80px" aria-labelledby="docs-h">
     <div class="card" style="border-radius:var(--radius-block);padding:clamp(28px,5vw,56px)">
       <div class="section-head section-head--row" style="margin-bottom:32px">
@@ -115,18 +121,34 @@ const services = [
     </div>
   </section>
 
-  <section class="container" style="padding-top:40px;padding-bottom:56px" aria-labelledby="how-h">
-    <div class="section-head">
-      <div class="eyebrow">Порядок работы</div>
-      <h2 class="h2" id="how-h" style="font-size:clamp(26px,3vw,40px)">От заявки до комплекта документов</h2>
-    </div>
-    <Steps items={[
-      ['Заявка', 'Уточняем задачу и определяем объём работ.'],
-      ['Договор', 'Направляем КП, согласуем сроки, заключаем договор.'],
-      ['Работы', 'Выезд на объект, отбор проб, испытания и контроль.'],
-      ['Документы', 'Протоколы, отчёты и исполнительная документация.'],
-    ]} />
+  <section class="container" style="padding-top:24px" aria-label="Рейтинг">
+    <a href={social.yandexReviews} class="rating" rel="noopener">
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+        <span style="font-family:var(--f-display);font-size:44px;font-weight:600;line-height:1">4,3</span>
+        <div>
+          <div style="display:flex;gap:3px" role="img" aria-label="Рейтинг 4,3 из 5">
+            {[1, 2, 3, 4, 5].map((i) => <svg width="20" height="20" viewBox="0 0 24 24" fill={i <= 4 ? '#F5C02B' : '#E2E2DC'} aria-hidden="true"><path d="m12 2 3 7 7 .6-5.3 4.7L18.5 22 12 18l-6.5 4 1.8-7.7L2 9.6 9 9z" /></svg>)}
+          </div>
+          <div style="margin-top:4px;font-weight:700">Рейтинг на Яндекс Картах</div>
+          <div style="font-size:14px;color:var(--muted)">Клиенты отмечают оперативность, качество и соблюдение сроков</div>
+        </div>
+      </div>
+      <span class="link-arrow">Читать отзывы <Icon name="arrow" size={18} width={2.2} /></span>
+    </a>
   </section>
 
   <CallbackSection />
 </Base>
+
+<script>
+  import '../scripts/objects.ts';
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]'), b = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+  if (v && b) {
+    const show = () => { b.textContent = v.paused ? 'Смотреть' : 'Пауза'; b.setAttribute('aria-label', v.paused ? 'Включить видео' : 'Остановить видео'); };
+    v.addEventListener('play', show); v.addEventListener('pause', show);
+    b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
+    v.muted = true;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+    show();
+  }
+</script>

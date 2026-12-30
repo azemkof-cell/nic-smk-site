@@ -1,0 +1,20 @@
+---
+/** Монолит: схема конструкций этажа, как в комплекте КР. Прибор закрашивает конструкции по прочности */
+---
+<section class="demo demo--dark" data-scan aria-labelledby="scan-h">
+  <div class="demo__t">
+    <h2 class="h2 h2--sm" id="scan-h">Слабое место в бетоне не видно глазом</h2>
+    <p>Это этаж на схеме КР: стены, колонны, пилоны и плита. Ведите по ним прибором или нажимайте, конструкции закрасятся по прочности.</p>
+    <div class="demo__n"><div><b data-v>0 МПа</b><span data-o>в конструкции под прибором</span></div><div><b data-c>0</b>конструкций проверено</div></div>
+    <p data-s aria-live="polite" class="demo__s">Найдите конструкции, где бетон не набрал прочность.</p>
+    <button type="button" class="btn btn--accent" data-all style="min-width:240px">Проверить весь этаж</button>
+    <div class="scan__k" aria-hidden="true"><i></i><span>22 МПа</span><span>28</span><span>34</span><span>40</span></div>
+    <p class="demo__f">Условный пример. Красным отмечены конструкции слабее 28 МПа.</p>
+  </div>
+  <div class="scan__w"><canvas data-cv width="1680" height="1140" role="img" aria-label="Схема этажа: стены, колонны, пилоны и плита перекрытия с осями, на которой проявляется прочность бетона"></canvas></div>
+</section>
+<script>
+  import { initScan } from '../scripts/scan.ts';
+  const el = document.querySelector<HTMLElement>('[data-scan]');
+  if (el) initScan(el);
+</script>

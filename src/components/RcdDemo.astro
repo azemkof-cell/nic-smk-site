@@ -1,0 +1,22 @@
+---
+/** Электролаборатория: УЗО, повреждённый провод, утечка в землю и срабатывание защиты */
+import on from '../assets/scene/rcd-on.webp';
+import off from '../assets/scene/rcd-off.webp';
+---
+<section class="demo rcd" data-rcd aria-labelledby="rcd-h">
+  <div class="demo__t">
+    <h2 class="h2 h2--sm" id="rcd-h">Сработает ли защита, если провод повреждён</h2>
+    <p>Мы создаём контролируемую утечку и смотрим, когда УЗО отключит линию. Добавьте ток.</p>
+    <div class="demo__n"><div><b data-m>0 мА</b>ток утечки</div><div><b data-t>Включено</b>состояние УЗО</div></div>
+    <input type="range" min="0" max="30" step="0.1" value="0" aria-label="Ток утечки, миллиамперы" />
+    <button type="button" class="btn btn--accent" data-go style="min-width:240px">Проверить УЗО</button>
+    <p data-s aria-live="polite" class="demo__s">Утечки нет, свет горит.</p>
+    <p class="demo__f">Условный пример для УЗО на 30 мА: исправный аппарат отключается при токе от 15 до 30 мА. Разряд нарисован для наглядности. Не повторяйте такую проверку сами.</p>
+  </div>
+  <div class="rcd__v"><img src={on.src} alt="УЗО на рейке, провод с повреждённой изоляцией, стержень заземления и горящая лампа" width="1088" height="816" /><img class="rcd__off" src={off.src} alt="" width="1088" height="816" /><canvas width="1088" height="816" aria-hidden="true"></canvas><i class="rcd__fl"></i></div>
+</section>
+<script>
+  import { initRcd } from '../scripts/rcd.ts';
+  const el = document.querySelector<HTMLElement>('[data-rcd]');
+  if (el) initRcd(el);
+</script>

@@ -3,6 +3,7 @@
  * Один шаблон — для превью на сайте и для PDF на сервере.
  * Подпись и печать передаются только сервером (opts.sign / opts.stamp) — в браузер не попадают.
  */
+import { logoSvg } from './logo';
 import { compute, type Vals } from './calc';
 import { packages, rateViews, requisites } from './data';
 import { escapeHtml as e, fmt, months as monthsText } from './format';
@@ -160,7 +161,7 @@ const C = {
   wash: '#FDF6DD',
 };
 
-const logo = `<span style="flex:none;width:48px;height:48px;background:${C.accent};border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>`;
+const logo = `<span style="flex:none;background:${C.ink};padding:13px 16px;display:flex;align-items:center;align-self:flex-start">${logoSvg('#fff', 'width="150" height="34"')}</span>`;
 
 export function kpHtml(kp: Kp, opts: { sign?: string; stamp?: string } = {}): string {
   const { date, until } = kpDates(kp.date);

@@ -1,12 +1,14 @@
 ---
 import { contacts, phoneHref, emailHref } from '../lib/data';
+import { logoSvg } from '../lib/logo';
+import sign from '../assets/scene/sign.webp';
 ---
 <footer class="footer">
+  <div class="fbr">
+    <img src={sign.src} alt="" width="1920" height="1077" loading="lazy" decoding="async" />
+    <div class="container"><div role="img" aria-label="НИЦ СМК" set:html={logoSvg('#fff')} /><p>Научно-испытательный центр строительных материалов и конструкций</p></div>
+  </div>
   <div class="container footer__grid">
-    <div class="footer__col">
-      <span style="font-weight:800;font-size:21px;color:#fff">НИЦ СМК</span>
-      <span style="font-size:14px">Научно-испытательный центр строительных материалов и конструкций</span>
-    </div>
     <nav class="footer__col" aria-label="Услуги">
       <span class="footer__h">УСЛУГИ</span>
       <a href="/stroitelnyj-kontrol">Строительный контроль</a>
@@ -15,7 +17,7 @@ import { contacts, phoneHref, emailHref } from '../lib/data';
       <a href="/elektrolaboratoriya">Электролаборатория</a>
       <a href="/obsledovanie">Обследование зданий</a>
       <a href="/kalkulyator">Калькулятор по объекту</a>
-      <a href="/ceny">Цены и пакеты</a>
+      <a href="/ceny">Пакеты на контроль монолита</a>
       <a href="/ceny/rascenki">Единичные расценки</a>
     </nav>
     <div class="footer__col">
