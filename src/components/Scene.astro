@@ -1,6 +1,7 @@
 ---
 /** Объект: чертёж, построенное поверх, точки проверки */
 import InlineRaw from './InlineRaw.astro';
+import { CONTROL } from '../lib/control';
 import house from '../assets/scene/house.webp'; import houseD from '../assets/scene/houseD.webp'; import houseS from '../assets/scene/house.svg?raw';
 import road from '../assets/scene/road.webp'; import roadD from '../assets/scene/roadD.webp'; import roadS from '../assets/scene/road.svg?raw';
 import bridge from '../assets/scene/bridge.webp'; import bridgeD from '../assets/scene/bridgeD.webp'; import bridgeS from '../assets/scene/bridge.svg?raw';
@@ -13,8 +14,9 @@ const M = {
 interface Props { name: keyof typeof M; alt: string; eager?: boolean }
 const { name, alt, eager = false } = Astro.props;
 const [img, draw, svg] = M[name];
-// вместо плоского кружка — объёмная точка с волной
-const dot = svg.replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="9" fill="#ffffff"[^>]*\/>/g, (_, x, y) => `<circle class="pw" cx="${x}" cy="${y}" r="17"/><image href="/video/orb.webp" x="${+x - 19}" y="${+y - 19}" width="38" height="38"/>`);
+// точки контроля берём из общего списка, в рисунке остаются только накладки (керн, контуры, трассы)
+const fx = svg.replace(/<g class="pins">[\s\S]*(?=<\/svg>)/, '');
+const steps = CONTROL[name];
 // середина самого макета (без тени), % ширины картинки: по ней сцена центрируется на телефоне
 const mid = { house: 44.2, road: 48.7, bridge: 47.2, yard: 46.2, nets: 48.4 }[name];
 const loading = eager ? 'eager' : 'lazy';
@@ -22,5 +24,9 @@ const loading = eager ? 'eager' : 'lazy';
 <div class="sc" style={`--mid:${mid}`}>
   {draw && <img src={draw.src} alt="" width="1088" height="924" loading={loading} />}
   <img class="up" src={img.src} alt={alt} width="1088" height="924" loading={loading} />
-  <InlineRaw raw={dot} />
+  <InlineRaw raw={fx} />
+  <svg class="cn" viewBox="0 0 1088 924" aria-hidden="true">
+    {steps.map((s, i) => <g class="cn__g" data-n={i} style={`--i:${i}`}><path pathLength="1" d={`M${s.p[0]} ${s.p[1]}L${s.e} ${s.l[1]}`} /><circle class="cn__w" cx={s.p[0]} cy={s.p[1]} r="18" /><circle class="cn__c" cx={s.p[0]} cy={s.p[1]} r="17" /><text x={s.p[0]} y={s.p[1] + 6.5}>{i + 1}</text></g>)}
+  </svg>
+  <div class="cl" aria-hidden="true">{steps.map((s, i) => <span class={'cl__' + s.a} data-n={i} style={`--i:${i};left:${(s.l[0] / 10.88).toFixed(2)}%;top:${(s.l[1] / 9.24).toFixed(2)}%`}><i>{i + 1}</i>{s.t}</span>)}</div>
 </div>
