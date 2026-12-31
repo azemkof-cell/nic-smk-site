@@ -1,17 +1,18 @@
 ---
-/** Вход по задаче клиента: шесть ситуаций, каждая ведёт сразу на нужную страницу */
+/** Вход по задаче клиента: шесть плиток, каждая ведёт сразу на нужную страницу */
 import { fmt } from '../lib/format';
 import { packages } from '../lib/data';
-const G: [string, string, string][] = [
-  ['Строим или ремонтируем, нужен контроль подрядчика', 'Строительный контроль', '/stroitelnyj-kontrol'],
-  ['Залили бетон, надо подтвердить прочность', `Контроль монолита, от ${fmt(packages.packages[0].price)} ₽ в месяц`, '/kontrol-monolita'],
-  ['Нужны протоколы на материалы', 'Испытательная лаборатория', '/laboratoriya'],
-  ['Сдаём электрику, нужен отчёт', 'Электролаборатория до 1000 В', '/elektrolaboratoriya'],
-  ['Появились трещины или покупаем здание', 'Обследование зданий', '/obsledovanie'],
-  ['Хочу узнать цену', 'Калькулятор, КП за минуту', '/kalkulyator'],
+// значки 64×64: белая линия — предмет, жёлтое (класс a) — то, что проверяем
+const G: [string, string, string, string][] = [
+  ['Контроль стройки', 'Следим за подрядчиком', '/stroitelnyj-kontrol', '<path d="M18 58V10M10 58h16M18 10 8 18h46M18 10l22 8M46 18v8"/><path class="a" d="M34 58V36h22v22M34 47h22M45 36v22"/>'],
+  ['Прочность бетона', `Монолит, от ${fmt(packages.packages[0].price)}\u00a0₽ в\u00a0месяц`, '/kontrol-monolita', '<path d="M6 58h52M22 6v14M32 6v14M42 6v14"/><path class="a f" d="M16 20h32v38H16z"/><path class="k" d="m24 39 6 6 11-12"/>'],
+  ['Испытание материалов', 'Протоколы лаборатории', '/laboratoriya', '<path d="M8 58h48M12 58V8h40v50M32 8v10M22 18h20"/><path class="a f" d="M22 25h20v20H22z"/><path d="M19 52h26"/>'],
+  ['Проверка электрики', 'Технический отчёт, до 1000\u00a0В', '/elektrolaboratoriya', '<path d="M10 6h44v52H10z"/><path class="a f" d="M36 12 19 35h12l-3 17 17-23H33z"/>'],
+  ['Трещины в\u00a0здании', 'Обследуем и\u00a0даём заключение', '/obsledovanie', '<path d="M8 58V26L32 7l24 19v32z"/><path class="a" d="m34 9-6 14 9 9-9 11 7 15"/>'],
+  ['Узнать цену', 'Калькулятор, КП\u00a0за\u00a0минуту', '/kalkulyator', '<path d="M12 6h28l12 12v40H12zM40 6v12h12"/><path class="a" d="M27 50V26h8a7 7 0 0 1 0 14H22M22 45h13"/>'],
 ];
 ---
 <section class="gl" aria-labelledby="gl-h">
   <h2 class="h2" id="gl-h">Какая у&nbsp;вас задача?</h2>
-  <ul>{G.map(([t, d, h]) => <li><a href={h}><b>{t}</b><span>{d}</span></a></li>)}</ul>
+  <ul>{G.map(([t, d, h, i]) => <li><a href={h}><svg viewBox="0 0 64 64" aria-hidden="true" set:html={i} /><b>{t}</b><span>{d}</span></a></li>)}</ul>
 </section>
