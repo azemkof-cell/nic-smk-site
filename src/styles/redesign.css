@@ -335,3 +335,14 @@ section.container:has(+:is(.demo,.press,.duo,.jr,.cb,.on-ink)),section.section:h
 @media (max-width:1120px){.ft{grid-template-columns:minmax(0,1fr) auto}.ft__s{right:0;top:auto;bottom:50px;height:240px}}
 @media (max-width:699px){.ft{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:32px;padding-bottom:22px}.ft__b{min-height:128px;padding-right:128px}.ft__b svg{width:176px}.ft__b p{font-size:15px;margin-top:12px}.ft__s{top:12px;bottom:auto;right:-4px;height:176px}.ft__n{gap:0 18px;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}.ft__n a{white-space:normal}.ft__n a,.ft__c a{padding:10px 0;font-size:15.5px}}
 @media (min-width:1121px) and (max-width:1380px){.header .nav a{font-size:15px;padding-inline:7px}.header .nav a::after{left:7px;right:7px}.logo__svg{width:140px}.logo{padding-right:34px}.header__in{gap:10px}}@media (min-width:1121px) and (max-width:1275px){.header .header__cta{display:none}}
+
+/* лаборатория на главной: три наклонные полосы логотипа, в каждой фото */
+.lb3{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:0 clamp(20px,3vw,56px);overflow:hidden;padding-left:max(var(--gutter),calc((100vw - 1400px)/2 + var(--gutter)))}
+.lb3__t{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:56px 0}.lb3__t p{margin:0;color:#D6D9DD;font-size:17px;max-width:46ch}.lb3__t .h2{margin:0;color:#fff}
+.lb3__v{--k:150px;display:flex;height:clamp(420px,38vw,620px);margin-right:calc(var(--k)*-1)}
+.lb3__v button{all:unset;cursor:pointer;position:relative;flex:1 1 0;min-width:0;clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%);transition:flex-grow .7s cubic-bezier(.3,0,.1,1)}
+.lb3__v button+button{margin-left:calc(var(--k)*-1 + 16px)}.lb3__v button[aria-pressed=true]{flex-grow:2.3;cursor:default}
+.lb3__v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p);filter:brightness(.72);transition:filter .5s}.lb3__v [aria-pressed=true] img{filter:none}
+.lb3__v button:hover img{filter:brightness(.92)}.lb3__v [aria-pressed=true]:hover img{filter:none}.lb3__v button:focus-visible img{filter:brightness(1.1)}
+@media (max-width:899px){.lb3{grid-template-columns:minmax(0,1fr);padding:0}.lb3__t{padding:44px var(--gutter) 28px}.lb3__v{--k:84px;height:min(88vw,520px);margin:0 calc(var(--k)*-1) 0 calc(var(--k)*-.45)}.lb3__v button+button{margin-left:calc(var(--k)*-1 + 9px)}}
+@media (prefers-reduced-motion:reduce){.lb3__v button{transition:none}}

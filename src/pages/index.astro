@@ -81,19 +81,16 @@ const services = [
     </div>
   </section>
 
-  <section class="container" style="padding-top:72px" aria-labelledby="lab-h">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center">
-      <div class="home-gal">
-        <figure class="photo" style="grid-column:span 2;border-radius:20px"><Photo src={lab1} alt="Испытательная лаборатория НИЦ СМК: рабочие места и оборудование" sizes="(max-width: 900px) 100vw, 620px" /></figure>
-        <figure class="photo" style="border-radius:20px"><Photo src={lab2} alt="Испытательный пресс для испытания образцов бетона" sizes="(max-width: 900px) 50vw, 310px" widths={[320, 640]} /></figure>
-        <figure class="photo" style="border-radius:20px"><Photo src={lab3} alt="Керны и образцы бетона в лаборатории" sizes="(max-width: 900px) 50vw, 310px" widths={[320, 640]} /></figure>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <div class="eyebrow">Собственная лаборатория</div>
-        <h2 class="h2 h2--sm" id="lab-h">Испытываем сами, без посредников</h2>
-        <p style="margin:0;color:var(--text-2);font-size:17px">Аккредитованная лаборатория в Москве на ул. Вилюйской: бетон, растворы, грунты, щебень, асфальтобетон, металл и сварные соединения. Протоколы испытаний выдаём сами, без сторонних подрядчиков и лишних сроков.</p>
-        <a href="/laboratoriya" class="btn btn--dark" style="align-self:flex-start">Смотреть лабораторию</a>
-      </div>
+  <section class="lb3 on-ink" aria-labelledby="lab-h">
+    <div class="lb3__t">
+      <h2 class="h2 h2--sm" id="lab-h">Испытываем сами, без посредников</h2>
+      <p>Аккредитованная лаборатория в Москве на ул. Вилюйской: бетон, растворы, грунты, щебень, асфальтобетон, металл и сварные соединения. Протоколы испытаний выдаём сами, без сторонних подрядчиков и лишних сроков.</p>
+      <a href="/laboratoriya" class="btn btn--accent">Смотреть лабораторию</a>
+    </div>
+    <div class="lb3__v" data-lb3>
+      {[[lab3, 'Керны и образцы бетона в лаборатории', '8% 100%'], [lab1, 'Испытательная лаборатория НИЦ СМК: рабочие места и оборудование', '4% 50%'], [lab2, 'Испытательный пресс для испытания образцов бетона', '76% 50%']].map(([src, alt, pos], i) => (
+        <button type="button" style={`--p:${pos}`} aria-label={'Показать крупнее: ' + alt} aria-pressed={i === 1 ? 'true' : 'false'}><Photo src={src as typeof lab1} alt={alt as string} sizes="(max-width: 900px) 100vw, 900px" /></button>
+      ))}
     </div>
   </section>
 
@@ -142,6 +139,9 @@ const services = [
 
 <script>
   import '../scripts/objects.ts';
+  // полосы лаборатории: нажатая раскрывается шире
+  const lb = [...document.querySelectorAll<HTMLButtonElement>('[data-lb3] button')];
+  lb.forEach((x) => x.addEventListener('click', () => lb.forEach((y) => y.setAttribute('aria-pressed', String(y === x)))));
   const v = document.querySelector<HTMLVideoElement>('[data-hero-video]'), b = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
   if (v && b) {
     const show = () => { b.textContent = v.paused ? 'Смотреть' : 'Пауза'; b.setAttribute('aria-label', v.paused ? 'Включить видео' : 'Остановить видео'); };
