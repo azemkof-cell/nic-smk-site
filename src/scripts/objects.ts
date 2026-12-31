@@ -4,8 +4,11 @@ if (root) {
   const all = (s: string) => [...root.querySelectorAll<HTMLElement>(s)];
   const tabs = all('[data-tab]'), scenes = all('[data-scene]'), panels = all('[data-panel]');
   let cur = 0;
+  const bar = tabs[0]?.parentElement;
   const pick = (n: number) => {
     cur = n;
+    // выбранная вкладка всегда видна целиком (двигаем только полосу вкладок, не страницу)
+    if (bar && bar.scrollWidth > bar.clientWidth) { const b = bar.getBoundingClientRect(), t = tabs[n].getBoundingClientRect(); bar.scrollTo({ left: bar.scrollLeft + t.left - b.left - (b.width - t.width) / 2, behavior: 'smooth' }); }
     tabs.forEach((t, i) => {
       t.setAttribute('aria-selected', String(i === n));
       t.tabIndex = i === n ? 0 : -1;

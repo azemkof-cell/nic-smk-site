@@ -147,11 +147,22 @@ export function initScan(el: HTMLElement) {
     for (let i = 1; i <= n; i++) stamp(live ? a + ((x - a) * i) / n : x, live ? b + ((y - b) * i) / n : y);
     px = x; py = y; near = find(x, y); live = true; ask();
   };
-  cv.addEventListener('pointermove', (e) => { if (sweep < 0) { const [x, y] = pos(e); move(x, y); } });
+  // телефон: пока прибор не взяли, палец листает страницу; взяли — страница стоит, палец ведёт прибор
+  const touch = (e: PointerEvent) => e.pointerType !== 'mouse', wrap = cv.parentElement!, tk = q<HTMLButtonElement>('[data-take]');
+  let held = false;
+  const hold = (v: boolean) => { if (held === v) return; held = v; wrap.classList.toggle('on', v); tk.textContent = v ? 'Закончить и листать дальше' : 'Проверить пальцем'; tk.setAttribute('aria-pressed', String(v)); if (!v) live = false; };
+  tk.addEventListener('click', () => hold(!held));
+  cv.addEventListener('click', (e) => { if (!held && sweep < 0 && touch(e as PointerEvent) && matchMedia('(pointer:coarse)').matches) { const [x, y] = pos(e as PointerEvent); live = false; stamp(x, y, 1.35); move(x, y); hold(true); } });
+  cv.addEventListener('touchmove', (e) => { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
+  const free = () => { live = false; if (held && shown().every(ok)) hold(false); };
+  cv.addEventListener('pointerup', (e) => { if (touch(e)) free(); }); cv.addEventListener('pointercancel', () => { live = false; });
+  new IntersectionObserver((e) => { if (!e[e.length - 1].isIntersecting) hold(false); }, { threshold: 0.35 }).observe(cv);
+  cv.addEventListener('pointermove', (e) => { if (sweep < 0 && (held || !touch(e))) { const [x, y] = pos(e); move(x, y); } });
   cv.addEventListener('pointerleave', () => { live = false; });
-  cv.addEventListener('pointerdown', (e) => { if (sweep < 0) { const [x, y] = pos(e); live = false; stamp(x, y, 1.35); move(x, y); } });
+  cv.addEventListener('pointerdown', (e) => { if (sweep < 0 && (held || !touch(e))) { const [x, y] = pos(e); live = false; stamp(x, y, 1.35); move(x, y); } });
   btn.addEventListener('click', () => {
     if (sweep >= 0) return;
+    hold(false);
     if (done) { mask.getContext('2d')!.clearRect(0, 0, mask.width, mask.height); E.forEach((e) => (e.hit = 0)); done = live = false; near = null; px = 1130; py = 270; btn.textContent = 'Проверить весь этаж'; }
     else sweep = performance.now();
     ask();

@@ -15,9 +15,11 @@ const { name, alt, eager = false } = Astro.props;
 const [img, draw, svg] = M[name];
 // вместо плоского кружка — объёмная точка с волной
 const dot = svg.replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="9" fill="#ffffff"[^>]*\/>/g, (_, x, y) => `<circle class="pw" cx="${x}" cy="${y}" r="17"/><image href="/video/orb.webp" x="${+x - 19}" y="${+y - 19}" width="38" height="38"/>`);
+// середина самого макета (без тени), % ширины картинки: по ней сцена центрируется на телефоне
+const mid = { house: 44.2, road: 48.7, bridge: 47.2, yard: 46.2, nets: 48.4 }[name];
 const loading = eager ? 'eager' : 'lazy';
 ---
-<div class="sc">
+<div class="sc" style={`--mid:${mid}`}>
   {draw && <img src={draw.src} alt="" width="1088" height="924" loading={loading} />}
   <img class="up" src={img.src} alt={alt} width="1088" height="924" loading={loading} />
   <InlineRaw raw={dot} />
