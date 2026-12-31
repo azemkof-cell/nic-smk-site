@@ -349,3 +349,10 @@ section.container:has(+:is(.demo,.press,.duo,.jr,.cb,.on-ink)),section.section:h
 .lb3__v button:hover img{filter:brightness(.92)}.lb3__v [aria-pressed=true]:hover img{filter:none}.lb3__v button:focus-visible img{filter:brightness(1.1)}
 @media (max-width:899px){.lb3{grid-template-columns:minmax(0,1fr);padding:0}.lb3__t{padding:44px var(--gutter) 28px}.lb3__v{--k:84px;height:min(88vw,520px);margin:0 calc(var(--k)*-1) 0 calc(var(--k)*-.45)}.lb3__v button+button{margin-left:calc(var(--k)*-1 + 9px)}}
 @media (prefers-reduced-motion:reduce){.lb3__v button{transition:none}}
+
+/* путь объекта: лист заявки на первом шаге */
+.jr__z{--t:max(0,min(1,(var(--s1) - .25)*2.6));transform:translate(calc(-50% - var(--s2)*60%),calc(-50% + (1 - var(--t))*(1 - var(--t))*70vh)) rotate(calc(5deg - var(--t)*8deg - var(--s2)*10deg));opacity:min(calc(var(--t)*8),calc(1 - var(--s2)*2.2))}
+.jr__z::after{content:none!important}.jr__z span{display:flex;flex-direction:column;gap:3px;padding-bottom:7px}.jr__z small{font-size:14px;font-weight:500;color:#5B6167}
+.jr__z u{text-decoration:none;font-size:17px;line-height:1.2;--r:max(0,min(1,(var(--s1) - .5 - var(--i)*.13)*7));clip-path:inset(0 calc(100% - var(--r)*100%) 0 0)}
+.jr__z strong{margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:16px;padding:8px 14px;opacity:calc((var(--s1) - .9)*12)}.jr__k.jr__z strong svg{width:22px;margin:0}.jr__k.jr__z path{stroke:var(--accent);stroke-dashoffset:0}
+@media (max-width:899px){.jr__z small{font-size:12px}.jr__z u{font-size:14.5px}.jr__z strong{font-size:14px;padding:5px 10px}.jr__p>div{padding:9px}.jr__p b{font-size:11.5px}}

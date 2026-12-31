@@ -7,6 +7,7 @@ const steps = [
   ['Работы', 'Выезжаем на объект, отбираем пробы, испытываем и контролируем.'],
   ['Документы', 'Передаём протоколы, отчёты и исполнительную документацию.'],
 ];
+const form = [['Объект', 'Мост через реку'], ['Что нужно', 'Контроль и испытания'], ['Проект', 'Приложен']];
 const pins = [[22, 26], [50, 45], [78, 60], [31, 71]];
 const sheets = ['Протоколы испытаний', 'Отчёт по стройконтролю', 'Исполнительная документация'];
 ---
@@ -20,7 +21,8 @@ const sheets = ['Протоколы испытаний', 'Отчёт по стр
       <img class="jr__d" src={draw.src} alt="" width="1088" height="924" loading="lazy" />
       <img class="jr__b" src={img.src} alt="" width="1088" height="924" loading="lazy" />
       <i class="jr__l"></i>
-      <div class="jr__k"><b>Договор</b><span>Состав работ</span><span>Сроки</span><span>Цена</span><svg viewBox="0 0 200 50"><path pathLength="1" d="M8 34c14-26 26-30 26-18S20 44 30 40s20-26 28-22-6 20 4 18 14-18 24-16-2 16 8 14 16-12 28-10 20 6 40-4" /></svg></div>
+      <div class="jr__k jr__z"><b>Заявка</b>{form.map(([k, v], i) => <span style={`--i:${i}`}><small>{k}</small><u>{v}</u></span>)}<strong>Принята <svg viewBox="0 0 24 24"><path pathLength="1" d="m5 12.5 4.6 4.6L19 7.5" /></svg></strong></div>
+      <div class="jr__k jr__c"><b>Договор</b><span>Состав работ</span><span>Сроки</span><span>Цена</span><svg viewBox="0 0 200 50"><path pathLength="1" d="M8 34c14-26 26-30 26-18S20 44 30 40s20-26 28-22-6 20 4 18 14-18 24-16-2 16 8 14 16-12 28-10 20 6 40-4" /></svg></div>
       {pins.map(([x, y]) => <em style={`left:${x}%;top:${y}%;--y:${y}`}><svg viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.5" /></svg></em>)}
       <div class="jr__p">{sheets.map((s, i) => <div style={`--i:${i}`}><b>{s}</b></div>)}</div>
     </div>
